@@ -1,0 +1,42 @@
+[Unit]
+Description=Ola S1Scope relay (gRPC)
+After=network.target
+
+[Service]
+Type=simple
+User=ola
+Group=ola
+WorkingDirectory=/opt/ola-relay
+Environment=OLA_RELAY_CONFIG=/opt/ola-relay/relay.conf
+ExecStart=/opt/ola-relay/bin/ola-relay
+Restart=always
+RestartSec=5
+
+# Sandboxing. The JVM needs a writable /tmp (PrivateTmp) and the data dir;
+# nothing else on the filesystem is writable. MemoryDenyWriteExecute is
+# deliberately NOT set: the JVM JIT needs writable+executable memory.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ola-relay
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+UMask=0077
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
