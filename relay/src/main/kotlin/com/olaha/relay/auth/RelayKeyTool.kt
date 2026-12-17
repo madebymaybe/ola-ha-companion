@@ -8,7 +8,8 @@ import com.olaha.relay.util.toHex
  * The private key is printed only when explicitly requested by running this
  * class; it is never written to application logs or the relay database.
  *
- * Run with: java -cp 'lib/*' com.olaha.relay.auth.RelayKeyToolKt
+ * Run with the distribution's lib directory on the classpath and the
+ * com.olaha.relay.auth.RelayKeyToolKt main class.
  */
 fun main() {
     val keys = RelayAuth.generateKeyPair()
