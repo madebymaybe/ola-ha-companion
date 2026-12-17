@@ -48,7 +48,7 @@ Trust boundaries:
 | Adversary | Capability | Notes |
 |---|---|---|
 | Internet Scanner | Port scans, protocol fuzzing, brute force | Continuous noise; must find nothing useful |
-| Unauthenticated gRPC client | Speaks the relay protocol, opens streams, sends batches | The relay currently has placeholder stream auth |
+| Unauthenticated gRPC client | Speaks the relay protocol, opens streams, sends batches | X25519 stream auth is implemented; enforcement is staged while devices are provisioned |
 | Malicious paired phone | Valid registration, can fetch its own batches | Should not read other phones' data |
 | Network attacker | Can observe/modify traffic if TLS absent | TLS at proxy or relay mandatory |
 | Compromised VPS/host | Reads disk and memory | Must only see ciphertext |
@@ -57,7 +57,8 @@ Trust boundaries:
 
 ## Entry points
 
-- `50051/tcp` gRPC relay (currently publicly reachable, no TLS in front).
+- `443/tcp` nginx TLS/HTTP2 gRPC endpoint; it proxies to the relay's
+  loopback-only `127.0.0.1:50051` listener.
 - `22/tcp` SSH (key-only after hardening).
 - Provider API (AIC Cloud) with API key.
 - systemd unit `ola-relay` running as `ola`.
@@ -84,13 +85,18 @@ Relay design:
 - Per-scooter quota, global cap, TTL reaper, dedupe, exact-retry idempotency.
 - Max inbound message size is bounded by configuration.
 - No reflection service; no accounts; SQLite with `synchronous=FULL`.
+- Device stream authentication uses X25519, keyed BLAKE2b-256 and
+  ChaCha20-Poly1305 over a fresh relay challenge. Device public keys are
+  registered bind-once per role/device id; stream auth is routing-only and
+  grants no deletion authority.
 
 ## Known gaps before beta
 
-1. **Relay stream authentication is a placeholder.** Anyone who reaches
-   `50051` and speaks the protocol can open streams. This is the top gap;
-   the real X25519 challenge-response from `docs/SECURITY_CONTRACT.md` must
-   land before the relay is treated as safe.
+1. **Relay stream authentication is in a staged rollout.** The verifier and
+   device proofs are implemented and integration-tested, but
+   `require_stream_authentication` remains false until every beta device has
+   its persistent identity and pinned relay public key. It must be enabled
+   before the relay is treated as authenticated for beta.
 2. ~~No TLS in front of the relay~~ — resolved: nginx terminates TLS on
    `85743642.xyz:443`, the relay is loopback-only and `50051` is closed.
 3. ~~No connection limits on the Netty server~~ — resolved: concurrent
@@ -107,6 +113,9 @@ Relay design:
 - Physical access to the scooter/phone defeats app-level protections.
 - A malicious tester with a paired phone is trusted for their own scooter
   traffic; revocation is a manual, scooter-authorized operation.
+- Device-key registration is bind-once (TOFU): a first connector could squat an
+  unregistered device id, and reinstalling a device requires an explicit
+  operator key rotation. Automated pairing/identity registration is deferred.
 
 ## Out of scope
 
