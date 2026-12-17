@@ -314,8 +314,11 @@ class RelayIntegrationTest {
             assertEquals(Status.Code.UNAUTHENTICATED, scooterFailure.status.code)
             assertEquals("auth_failed", scooterFailure.trailers?.get(ERROR_CODE_KEY))
 
+            // The failed proof above must not have bound scooterId: a
+            // different legitimate first-time identity can still register.
+            val replacementScooterKeys = RelayAuth.generateKeyPair()
             val validScooter = h.scooterStream()
-            validScooter.openScooter(scooterId, scooterKeys, relayKeys.publicKey)
+            validScooter.openScooter(scooterId, replacementScooterKeys, relayKeys.publicKey)
             validScooter.registerPhone(phoneA, ByteString.copyFrom(phoneKeys.publicKey))
 
             val phone = h.phoneStream()

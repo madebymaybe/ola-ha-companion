@@ -92,14 +92,14 @@ class PhoneRelayService(
                                 if (identityKey.size != RelayAuth.KEY_BYTES) {
                                     throw authFailed("hello identity_public_key is missing or malformed")
                                 }
-                                // Bind-once (TOFU); the scooter's
-                                // register_phone is what normally binds it.
-                                val bound = withContext(Dispatchers.IO) {
-                                    store.bindDeviceKey(
-                                        RelayAuth.ROLE_PHONE, h.phoneId.toByteArray(), identityKey
-                                    )
+                                // A first-time phone key is bound only after
+                                // its proof verifies; never let a failed Hello
+                                // squat a phone id. The scooter's registration
+                                // normally binds it even earlier.
+                                val registered = withContext(Dispatchers.IO) {
+                                    store.deviceKey(RelayAuth.ROLE_PHONE, h.phoneId.toByteArray())
                                 }
-                                if (!bound) {
+                                if (registered != null && !registered.contentEquals(identityKey)) {
                                     throw authFailed("phone identity key does not match the registered one")
                                 }
                             }
@@ -132,10 +132,21 @@ class PhoneRelayService(
                                         h.phoneId.toByteArray(),
                                         challenge,
                                         nonce,
-                                        tag
+                                        tag,
+                                        candidateDevicePublicKey = h.identityPublicKey.toByteArray(),
                                     )
                                 }
                                 if (!verified) throw authFailed("challenge response did not verify")
+                                val bound = withContext(Dispatchers.IO) {
+                                    store.bindDeviceKey(
+                                        RelayAuth.ROLE_PHONE,
+                                        h.phoneId.toByteArray(),
+                                        h.identityPublicKey.toByteArray(),
+                                    )
+                                }
+                                if (!bound) {
+                                    throw authFailed("phone identity key changed during authentication")
+                                }
                             } else if (
                                 config.requireAuthentication &&
                                 frame.authentication.challengeResponseNonce.isEmpty()

@@ -89,15 +89,15 @@ class ScooterRelayService(
                                 if (identityKey.size != RelayAuth.KEY_BYTES) {
                                     throw authFailed("hello identity_public_key is missing or malformed")
                                 }
-                                // Bind-once (TOFU): the first key seen for a
-                                // scooter id is registered; a different key is
-                                // refused until an explicit rotation.
-                                val bound = withContext(Dispatchers.IO) {
-                                    store.bindDeviceKey(
-                                        RelayAuth.ROLE_SCOOTER, h.scooterId.toByteArray(), identityKey
-                                    )
+                                // Do not bind on Hello: an unauthenticated
+                                // client must not squat a previously unseen id.
+                                // A different already-registered key fails now;
+                                // a first-time key is bound only after its
+                                // challenge response verifies below.
+                                val registered = withContext(Dispatchers.IO) {
+                                    store.deviceKey(RelayAuth.ROLE_SCOOTER, h.scooterId.toByteArray())
                                 }
-                                if (!bound) {
+                                if (registered != null && !registered.contentEquals(identityKey)) {
                                     throw authFailed("scooter identity key does not match the registered one")
                                 }
                             }
@@ -132,10 +132,21 @@ class ScooterRelayService(
                                         h.scooterId.toByteArray(),
                                         challenge,
                                         nonce,
-                                        tag
+                                        tag,
+                                        candidateDevicePublicKey = h.identityPublicKey.toByteArray(),
                                     )
                                 }
                                 if (!verified) throw authFailed("challenge response did not verify")
+                                val bound = withContext(Dispatchers.IO) {
+                                    store.bindDeviceKey(
+                                        RelayAuth.ROLE_SCOOTER,
+                                        h.scooterId.toByteArray(),
+                                        h.identityPublicKey.toByteArray(),
+                                    )
+                                }
+                                if (!bound) {
+                                    throw authFailed("scooter identity key changed during authentication")
+                                }
                             } else if (
                                 config.requireAuthentication &&
                                 frame.authentication.challengeResponseNonce.isEmpty()

@@ -17,12 +17,17 @@ class RelayStreamAuthenticator(
         deviceId: ByteArray,
         challenge: ByteArray,
         nonce: ByteArray,
-        tag: ByteArray
+        tag: ByteArray,
+        /** Candidate key from Hello for a first-time bind, after proof succeeds. */
+        candidateDevicePublicKey: ByteArray? = null,
     ): Boolean {
         if (relayPrivateKey.size != RelayAuth.KEY_BYTES) return false
         if (relayId.isEmpty() || challenge.size != RelayAuth.CHALLENGE_BYTES) return false
         if (nonce.size != RelayAuth.NONCE_BYTES || tag.isEmpty()) return false
-        val devicePublicKey = deviceKey(role, deviceId) ?: return false
+        val devicePublicKey = candidateDevicePublicKey
+            ?: deviceKey(role, deviceId)
+            ?: return false
+        if (devicePublicKey.size != RelayAuth.KEY_BYTES) return false
         val shared = RelayAuth.sharedSecret(relayPrivateKey, devicePublicKey) ?: return false
         val transcript = RelayAuth.authTranscript(role, deviceId, relayId, challenge)
         val authKey = RelayAuth.deriveAuthKey(shared, transcript)
