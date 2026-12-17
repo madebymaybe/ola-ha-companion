@@ -92,6 +92,40 @@ class RelayAuthTest {
     }
 
     @Test
+    fun handshakeRoundTripsBetweenDeviceAndRelay() {
+        val relay = RelayAuth.generateKeyPair()
+        val device = RelayAuth.generateKeyPair()
+        val relayId = bytes("00112233445566778899aabbccddeeff")
+        val deviceId = bytes("d725b8e168bfd3b39053bffd762b522d")
+        val challenge = RelayAuth.randomChallenge()
+
+        val (nonce, tag) = deviceConfirmation(
+            role = RelayAuth.ROLE_SCOOTER,
+            deviceId = deviceId,
+            devicePrivateKey = device.privateKey,
+            relayId = relayId,
+            relayPublicKey = relay.publicKey,
+            challenge = challenge,
+        )!!
+
+        val verifier = RelayStreamAuthenticator(relay.privateKey, relayId) { _, _ -> device.publicKey }
+        assertTrue(verifier.verify(RelayAuth.ROLE_SCOOTER, deviceId, challenge, nonce, tag))
+
+        // Role, device id, challenge, nonce and tag are all bound.
+        assertFalse(verifier.verify(RelayAuth.ROLE_PHONE, deviceId, challenge, nonce, tag))
+        assertFalse(verifier.verify(RelayAuth.ROLE_SCOOTER, bytes("00"), challenge, nonce, tag))
+        val otherChallenge = challenge.copyOf().also { it[0] = (it[0] + 1).toByte() }
+        assertFalse(verifier.verify(RelayAuth.ROLE_SCOOTER, deviceId, otherChallenge, nonce, tag))
+        assertFalse(verifier.verify(RelayAuth.ROLE_SCOOTER, deviceId, challenge, ByteArray(12), tag))
+        val tampered = tag.copyOf().also { it[0] = (it[0] + 1).toByte() }
+        assertFalse(verifier.verify(RelayAuth.ROLE_SCOOTER, deviceId, challenge, nonce, tampered))
+
+        // An unregistered device can never authenticate.
+        val unknown = RelayStreamAuthenticator(relay.privateKey, relayId) { _, _ -> null }
+        assertFalse(unknown.verify(RelayAuth.ROLE_SCOOTER, deviceId, challenge, nonce, tag))
+    }
+
+    @Test
     fun encodeIsTheDocumentedTlv() {
         // magic "OLATLV1" + tag 0x0001 + len 0x00000003 + "abc"
         assertEquals(
