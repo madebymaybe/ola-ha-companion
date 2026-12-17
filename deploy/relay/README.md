@@ -8,7 +8,7 @@ reached over SSH as `root` with the `id_ed25519_s1scope_vps` key.
 
 - VPS at `95.135.166.158` (`vps-koex`), Ubuntu 24.04, 2 GiB RAM, 20 GiB disk.
 - Relay: systemd unit `ola-relay`, runs as user `ola` from `/opt/ola-relay`,
-  listens on `0.0.0.0:50051` (plaintext gRPC until a TLS proxy exists).
+  listens on `127.0.0.1:50051` (h2c gRPC behind nginx TLS).
 - Data: `/var/lib/ola-relay` (SQLite + opaque ciphertext).
 
 ## Applied hardening (2026-12-17)
@@ -17,8 +17,8 @@ reached over SSH as `root` with the `id_ed25519_s1scope_vps` key.
   `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, in
   `/etc/ssh/sshd_config.d/99-aic-allow-root-pass.conf` (the provider's file
   wins by ordering; edit it, not a new `99-*` file).
-- `ufw` enabled: default deny incoming; allow `22/tcp` and `50051/tcp`
-  (the latter is temporary until the TLS proxy exists).
+- `ufw` enabled: default deny incoming; allow only `22/tcp`, `80/tcp` and
+  `443/tcp` (the relay's `50051` listener is loopback-only).
 - `unattended-upgrades` installed and enabled; all pending updates applied.
 - `/opt/ola-relay*` owned by `ola:ola`, not world-writable; `relay.conf` 640.
 - `ola-relay.service` sandboxed (see `ola-relay.service` in this directory):
@@ -77,12 +77,49 @@ devices ──TLS/HTTP2──> nginx :443 ──h2c gRPC──> 127.0.0.1:50051 
   (`relay_host`/`relay_port`/`relay_tls` prefs on the phone app and the
   scooter's `ola_companion` prefs).
 
+## Relay stream authentication (staged beta rollout)
+
+The relay authenticates both device streams with X25519 + keyed BLAKE2b-256 +
+ChaCha20-Poly1305. This is routing authentication only; it does not authorize
+record deletion or replace end-to-end acknowledgements.
+
+1. Deploy a relay build containing `RelayKeyTool` with
+   `require_stream_authentication=false` initially. Generate the identity on
+   the VPS (the private key must not be copied to a workstation or committed):
+
+   ```bash
+   cd /opt/ola-relay
+   java -cp 'lib/*' com.olaha.relay.auth.RelayKeyToolKt
+   ```
+
+   Put `relay_id_hex` and `relay_private_key_hex` in `relay.conf` (mode `640`,
+   owned by `ola:ola`) and restart `ola-relay`. Give only
+   `relay_public_key_hex` to device owners. Keep a sealed offline backup of the
+   private key; losing it requires re-provisioning every device.
+
+2. On each phone, open **Relay sync**, enter the relay host `85743642.xyz`,
+   port `443`, TLS on, and the 64-character relay public key. Copy the phone's
+   **Phone identity public key** (not its private key) into the scooter node's
+   **Companion settings** along with the phone ID. The node generates its own
+   persistent scooter identity automatically. Save/apply both apps.
+
+3. Confirm both apps can connect and sync with the relay still in migration
+   mode. Then set `require_stream_authentication=true`, restart the relay, and
+   verify a fresh reconnect and a negative test with a wrong/tampered proof.
+
+Device keys are registered **bind-once (TOFU)** per `(role, device_id)` in the
+relay SQLite database. Reinstalling an app creates a new identity; a replacement
+phone/scooter therefore requires an explicit operator key rotation, not a silent
+rebind. Back up `/var/lib/ola-relay` before any manual rotation. Local LAN sync
+continues to use its existing API-key development handshake and is independent
+of the relay public key.
+
 ## Pending
 
 - [ ] Remove `85743642.xyz` from the AIC dashboard's VPS custom domains so
       the old HTTP/1.1 route is not used.
-- [ ] Implement real relay stream authentication (`docs/SECURITY_CONTRACT.md`);
-      the current auth is a placeholder.
+- [ ] Automate pairing/identity provisioning (`docs/SECURITY_CONTRACT.md`);
+      beta provisioning is deliberately manual.
 - [ ] Provider API automation (DNS, firewall, snapshots) once an API key is
       available: the key is read from an environment variable, never stored in
       the repo.

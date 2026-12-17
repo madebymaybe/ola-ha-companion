@@ -126,6 +126,22 @@ class RelayAuthTest {
     }
 
     @Test
+    fun deviceProofMatchesTheSharedProtocolVector() {
+        val relayPrivate = bytes("77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a")
+        val devicePrivate = bytes("5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb")
+        val proof = deviceConfirmation(
+            role = RelayAuth.ROLE_SCOOTER,
+            deviceId = bytes("01020304"),
+            devicePrivateKey = devicePrivate,
+            relayId = bytes("aabbccdd"),
+            relayPublicKey = RelayAuth.publicKeyOf(relayPrivate),
+            challenge = ByteArray(32) { 7 },
+            nonce = bytes("000102030405060708090a0b"),
+        )!!
+        assertEquals("9b38867f24b3abd1649bd3325685647a", hex(proof.second))
+    }
+
+    @Test
     fun encodeIsTheDocumentedTlv() {
         // magic "OLATLV1" + tag 0x0001 + len 0x00000003 + "abc"
         assertEquals(

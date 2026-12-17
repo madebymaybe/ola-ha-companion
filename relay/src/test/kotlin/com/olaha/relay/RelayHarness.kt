@@ -1,6 +1,8 @@
 package com.olaha.relay
 
 import com.google.protobuf.ByteString
+import com.olaha.relay.auth.RelayAuth
+import com.olaha.relay.auth.deviceConfirmation
 import com.olaha.relay.config.RelayConfig
 import com.olaha.relay.metrics.RelayMetrics
 import com.olaha.relay.storage.SqliteRelayStore
@@ -53,6 +55,9 @@ class RelayHarness(
     globalCapBytes: Long = 1024L * 1024 * 1024,
     maxBatchBytes: Int = 1024 * 1024,
     authDeadlineMs: Long = 5_000,
+    relayPrivateKey: ByteArray = ByteArray(0),
+    relayId: ByteArray = ByteArray(0),
+    requireStreamAuthentication: Boolean = false,
 ) : Closeable {
     val config = RelayConfig(
         listenPort = 0,
@@ -64,6 +69,9 @@ class RelayHarness(
         authDeadline = Duration.ofMillis(authDeadlineMs),
         reaperInterval = Duration.ofHours(1),
         metricsLogInterval = Duration.ofHours(1),
+        relayPrivateKey = relayPrivateKey,
+        relayId = relayId,
+        requireStreamAuthentication = requireStreamAuthentication,
     )
     val store = SqliteRelayStore(tempDir)
     val metrics = RelayMetrics()
@@ -189,47 +197,91 @@ fun telemetry(
     .setKind(kind)
     .build()
 
-suspend fun StreamHandle<ScooterFrame, ScooterCommand>.openScooter(scooterId: ByteString): RelayChallenge {
+suspend fun StreamHandle<ScooterFrame, ScooterCommand>.openScooter(
+    scooterId: ByteString,
+    identity: RelayAuth.KeyPair? = null,
+    relayPublicKey: ByteArray = ByteArray(0),
+    transformTag: (ByteArray) -> ByteArray = { it },
+): RelayChallenge {
     send(
         ScooterFrame.newBuilder().setHello(
             ScooterHello.newBuilder()
                 .setProtocolVersion(1)
                 .setScooterId(scooterId)
-                .setIdentityPublicKey(bytes("scooter-identity-key"))
+                .setIdentityPublicKey(
+                    identity?.publicKey?.let(ByteString::copyFrom)
+                        ?: bytes("scooter-identity-key")
+                )
                 .build(),
         ).build(),
     )
     val challenge = await { it.hasChallenge() }.challenge
-    send(
-        ScooterFrame.newBuilder().setAuthentication(
-            RelayAuthentication.newBuilder()
-                .setChallengeResponseNonce(bytes("placeholder-response"))
-                .setConfirmationTag(bytes("placeholder-tag"))
-                .build(),
-        ).build(),
-    )
+    val authentication = if (identity == null) {
+        RelayAuthentication.newBuilder()
+            .setChallengeResponseNonce(bytes("placeholder-response"))
+            .setConfirmationTag(bytes("placeholder-tag"))
+            .build()
+    } else {
+        val (nonce, tag) = requireNotNull(
+            deviceConfirmation(
+                role = RelayAuth.ROLE_SCOOTER,
+                deviceId = scooterId.toByteArray(),
+                devicePrivateKey = identity.privateKey,
+                relayId = challenge.relayId.toByteArray(),
+                relayPublicKey = relayPublicKey,
+                challenge = challenge.challenge.toByteArray(),
+            )
+        )
+        RelayAuthentication.newBuilder()
+            .setChallengeResponseNonce(ByteString.copyFrom(nonce))
+            .setConfirmationTag(ByteString.copyFrom(transformTag(tag)))
+            .build()
+    }
+    send(ScooterFrame.newBuilder().setAuthentication(authentication).build())
     return challenge
 }
 
-suspend fun StreamHandle<PhoneFrame, PhoneDelivery>.openPhone(phoneId: ByteString): RelayChallenge {
+suspend fun StreamHandle<PhoneFrame, PhoneDelivery>.openPhone(
+    phoneId: ByteString,
+    identity: RelayAuth.KeyPair? = null,
+    relayPublicKey: ByteArray = ByteArray(0),
+    transformTag: (ByteArray) -> ByteArray = { it },
+): RelayChallenge {
     send(
         PhoneFrame.newBuilder().setHello(
             PhoneHello.newBuilder()
                 .setProtocolVersion(1)
                 .setPhoneId(phoneId)
-                .setIdentityPublicKey(bytes("phone-identity-key"))
+                .setIdentityPublicKey(
+                    identity?.publicKey?.let(ByteString::copyFrom)
+                        ?: bytes("phone-identity-key")
+                )
                 .build(),
         ).build(),
     )
     val challenge = await { it.hasChallenge() }.challenge
-    send(
-        PhoneFrame.newBuilder().setAuthentication(
-            RelayAuthentication.newBuilder()
-                .setChallengeResponseNonce(bytes("placeholder-response"))
-                .setConfirmationTag(bytes("placeholder-tag"))
-                .build(),
-        ).build(),
-    )
+    val authentication = if (identity == null) {
+        RelayAuthentication.newBuilder()
+            .setChallengeResponseNonce(bytes("placeholder-response"))
+            .setConfirmationTag(bytes("placeholder-tag"))
+            .build()
+    } else {
+        val (nonce, tag) = requireNotNull(
+            deviceConfirmation(
+                role = RelayAuth.ROLE_PHONE,
+                deviceId = phoneId.toByteArray(),
+                devicePrivateKey = identity.privateKey,
+                relayId = challenge.relayId.toByteArray(),
+                relayPublicKey = relayPublicKey,
+                challenge = challenge.challenge.toByteArray(),
+            )
+        )
+        RelayAuthentication.newBuilder()
+            .setChallengeResponseNonce(ByteString.copyFrom(nonce))
+            .setConfirmationTag(ByteString.copyFrom(transformTag(tag)))
+            .build()
+    }
+    send(PhoneFrame.newBuilder().setAuthentication(authentication).build())
     return challenge
 }
 

@@ -1,6 +1,8 @@
 package com.olaha.relay.grpc
 
 import com.google.protobuf.ByteString
+import com.olaha.relay.auth.RelayAuth
+import com.olaha.relay.auth.RelayStreamAuthenticator
 import com.olaha.relay.config.RelayConfig
 import com.olaha.relay.metrics.RelayMetrics
 import com.olaha.relay.storage.AckResult
@@ -50,10 +52,25 @@ class PhoneRelayService(
 
     private val log = LoggerFactory.getLogger(PhoneRelayService::class.java)
 
+    /**
+     * Cryptographic stream verifier, or null while
+     * `require_stream_authentication` is off (the placeholder handshake then
+     * applies). Routing-only auth, like the scooter stream.
+     */
+    private val authenticator: RelayStreamAuthenticator? =
+        if (config.requireStreamAuthentication) {
+            RelayStreamAuthenticator(config.relayPrivateKey, config.relayId) { role, deviceId ->
+                store.deviceKey(role, deviceId)
+            }
+        } else {
+            null
+        }
+
     override fun connect(requests: Flow<PhoneFrame>): Flow<PhoneDelivery> = channelFlow {
         val outgoing = Outgoing<PhoneDelivery>()
         val authenticated = AtomicBoolean(false)
         var hello: PhoneHello? = null
+        var issuedChallenge: ByteArray? = null
         var authenticationSeen = false
         var session: PhoneSession? = null
         var authDeadline: Job? = null
@@ -68,33 +85,76 @@ class PhoneRelayService(
                             if (h.phoneId.isEmpty()) fail(Status.Code.INVALID_ARGUMENT, RelayErrorCodes.BATCH_MALFORMED, "hello phone_id is empty")
                             if (ProtocolVersions.negotiate(h.protocolVersion) == null) throw protocolVersionUnsupported(h.protocolVersion)
                             hello = h
+                            val challenge = randomBytes(32)
+                            issuedChallenge = challenge
+                            if (authenticator != null) {
+                                val identityKey = h.identityPublicKey.toByteArray()
+                                if (identityKey.size != RelayAuth.KEY_BYTES) {
+                                    throw authFailed("hello identity_public_key is missing or malformed")
+                                }
+                                // Bind-once (TOFU); the scooter's
+                                // register_phone is what normally binds it.
+                                val bound = withContext(Dispatchers.IO) {
+                                    store.bindDeviceKey(
+                                        RelayAuth.ROLE_PHONE, h.phoneId.toByteArray(), identityKey
+                                    )
+                                }
+                                if (!bound) {
+                                    throw authFailed("phone identity key does not match the registered one")
+                                }
+                            }
                             outgoing.send(
                                 PhoneDelivery.newBuilder().setChallenge(
                                     RelayChallenge.newBuilder()
                                         .setRelayId(ByteString.copyFrom(config.relayId))
-                                        .setChallenge(ByteString.copyFrom(randomBytes(32)))
+                                        .setChallenge(ByteString.copyFrom(challenge))
                                         .build(),
                                 ).build(),
                             )
                         }
 
                         PhoneFrame.FrameCase.AUTHENTICATION -> {
-                            if (hello == null) throw invalidFrameOrder("authentication before Hello")
+                            val h = hello ?: throw invalidFrameOrder("authentication before Hello")
                             if (authenticationSeen) throw authFailed("second authentication frame")
                             authenticationSeen = true
-                            // TODO(security): verify the challenge response against the
-                            // phone identity key. Framing only for now (CONTRACT_SPEC §3.5).
-                            if (config.requireAuthentication && frame.authentication.challengeResponseNonce.isEmpty()) {
+                            val verifier = authenticator
+                            if (verifier != null) {
+                                // X25519 challenge-response (SECURITY_CONTRACT,
+                                // "Relay identity and authentication").
+                                val challenge = issuedChallenge
+                                    ?: throw authFailed("no challenge issued")
+                                val nonce =
+                                    frame.authentication.challengeResponseNonce.toByteArray()
+                                val tag = frame.authentication.confirmationTag.toByteArray()
+                                val verified = withContext(Dispatchers.IO) {
+                                    verifier.verify(
+                                        RelayAuth.ROLE_PHONE,
+                                        h.phoneId.toByteArray(),
+                                        challenge,
+                                        nonce,
+                                        tag
+                                    )
+                                }
+                                if (!verified) throw authFailed("challenge response did not verify")
+                            } else if (
+                                config.requireAuthentication &&
+                                frame.authentication.challengeResponseNonce.isEmpty()
+                            ) {
+                                // Placeholder framing check until
+                                // require_stream_authentication is on.
                                 throw authFailed("empty challenge response")
                             }
                             authenticated.set(true)
                             authDeadline?.cancel()
-                            val h = hello!!
                             val s = PhoneSession(h.phoneId, outgoing)
                             session = s
                             phoneSessions.register(h.phoneId.toHex(), s)
                             launchDeliveryLoop(s)
-                            log.debug("phone {} authenticated (placeholder)", h.phoneId.toHex().take(8))
+                            log.debug(
+                                "phone {} authenticated ({})",
+                                h.phoneId.toHex().take(8),
+                                if (verifier != null) "verified" else "placeholder"
+                            )
                         }
 
                         PhoneFrame.FrameCase.STORED_ACK -> {

@@ -1,6 +1,8 @@
 package com.olaha.relay.grpc
 
 import com.google.protobuf.ByteString
+import com.olaha.relay.auth.RelayAuth
+import com.olaha.relay.auth.RelayStreamAuthenticator
 import com.olaha.relay.config.RelayConfig
 import com.olaha.relay.metrics.RelayMetrics
 import com.olaha.relay.storage.QuotaScope
@@ -46,10 +48,26 @@ class ScooterRelayService(
 
     private val log = LoggerFactory.getLogger(ScooterRelayService::class.java)
 
+    /**
+     * Cryptographic stream verifier, or null while
+     * `require_stream_authentication` is off (the placeholder handshake then
+     * applies). Routing-only auth: it proves device identity to the relay and
+     * confers no ack/deletion authority (ADR-0004).
+     */
+    private val authenticator: RelayStreamAuthenticator? =
+        if (config.requireStreamAuthentication) {
+            RelayStreamAuthenticator(config.relayPrivateKey, config.relayId) { role, deviceId ->
+                store.deviceKey(role, deviceId)
+            }
+        } else {
+            null
+        }
+
     override fun connect(requests: Flow<ScooterFrame>): Flow<ScooterCommand> = channelFlow {
         val outgoing = Outgoing<ScooterCommand>()
         val authenticated = AtomicBoolean(false)
         var hello: ScooterHello? = null
+        var issuedChallenge: ByteArray? = null
         var authenticationSeen = false
         var session: ScooterSession? = null
         var authDeadline: Job? = null
@@ -64,40 +82,100 @@ class ScooterRelayService(
                             if (h.scooterId.isEmpty()) fail(Status.Code.INVALID_ARGUMENT, RelayErrorCodes.BATCH_MALFORMED, "hello scooter_id is empty")
                             if (ProtocolVersions.negotiate(h.protocolVersion) == null) throw protocolVersionUnsupported(h.protocolVersion)
                             hello = h
+                            val challenge = randomBytes(32)
+                            issuedChallenge = challenge
+                            if (authenticator != null) {
+                                val identityKey = h.identityPublicKey.toByteArray()
+                                if (identityKey.size != RelayAuth.KEY_BYTES) {
+                                    throw authFailed("hello identity_public_key is missing or malformed")
+                                }
+                                // Bind-once (TOFU): the first key seen for a
+                                // scooter id is registered; a different key is
+                                // refused until an explicit rotation.
+                                val bound = withContext(Dispatchers.IO) {
+                                    store.bindDeviceKey(
+                                        RelayAuth.ROLE_SCOOTER, h.scooterId.toByteArray(), identityKey
+                                    )
+                                }
+                                if (!bound) {
+                                    throw authFailed("scooter identity key does not match the registered one")
+                                }
+                            }
                             outgoing.send(
                                 ScooterCommand.newBuilder().setChallenge(
                                     RelayChallenge.newBuilder()
                                         .setRelayId(ByteString.copyFrom(config.relayId))
-                                        .setChallenge(ByteString.copyFrom(randomBytes(32)))
+                                        .setChallenge(ByteString.copyFrom(challenge))
                                         .build(),
                                 ).build(),
                             )
                         }
 
                         ScooterFrame.FrameCase.AUTHENTICATION -> {
-                            if (hello == null) throw invalidFrameOrder("authentication before Hello")
+                            val h = hello ?: throw invalidFrameOrder("authentication before Hello")
                             if (authenticationSeen) throw authFailed("second authentication frame")
                             authenticationSeen = true
-                            // TODO(security): verify challenge_response_nonce/confirmation_tag
-                            // against the device identity key. ADR-0004 makes the relay
-                            // routing-only and CONTRACT_SPEC §3.5 leaves the construction
-                            // pending security review, so only framing is enforced here.
-                            if (config.requireAuthentication && frame.authentication.challengeResponseNonce.isEmpty()) {
+                            val verifier = authenticator
+                            if (verifier != null) {
+                                // X25519 challenge-response (SECURITY_CONTRACT,
+                                // "Relay identity and authentication"): the
+                                // device proves possession of its identity key
+                                // over the relay's fresh challenge.
+                                val challenge = issuedChallenge
+                                    ?: throw authFailed("no challenge issued")
+                                val nonce =
+                                    frame.authentication.challengeResponseNonce.toByteArray()
+                                val tag = frame.authentication.confirmationTag.toByteArray()
+                                val verified = withContext(Dispatchers.IO) {
+                                    verifier.verify(
+                                        RelayAuth.ROLE_SCOOTER,
+                                        h.scooterId.toByteArray(),
+                                        challenge,
+                                        nonce,
+                                        tag
+                                    )
+                                }
+                                if (!verified) throw authFailed("challenge response did not verify")
+                            } else if (
+                                config.requireAuthentication &&
+                                frame.authentication.challengeResponseNonce.isEmpty()
+                            ) {
+                                // Placeholder framing check until
+                                // require_stream_authentication is on.
                                 throw authFailed("empty challenge response")
                             }
                             authenticated.set(true)
                             authDeadline?.cancel()
-                            val h = hello!!
                             val s = ScooterSession(h.scooterId, outgoing)
                             session = s
                             scooterSessions.register(h.scooterId.toHex(), s)
-                            log.debug("scooter {} authenticated (placeholder)", h.scooterId.toHex().take(8))
+                            log.debug(
+                                "scooter {} authenticated ({})",
+                                h.scooterId.toHex().take(8),
+                                if (verifier != null) "verified" else "placeholder"
+                            )
                         }
 
                         ScooterFrame.FrameCase.REGISTER_PHONE -> {
                             if (!authenticated.get()) throw authRequired()
                             val h = hello!!
                             val msg = frame.registerPhone
+                            if (authenticator != null) {
+                                // The scooter authorizes this phone: bind its
+                                // identity key for stream authentication too.
+                                val phoneKey = msg.phoneIdentityPublicKey.toByteArray()
+                                if (phoneKey.size != RelayAuth.KEY_BYTES) {
+                                    throw authFailed("phone identity_public_key is missing or malformed")
+                                }
+                                val bound = withContext(Dispatchers.IO) {
+                                    store.bindDeviceKey(
+                                        RelayAuth.ROLE_PHONE, msg.phoneId.toByteArray(), phoneKey
+                                    )
+                                }
+                                if (!bound) {
+                                    throw authFailed("phone identity key does not match the registered one")
+                                }
+                            }
                             val outcome = withContext(Dispatchers.IO) {
                                 store.registerPhone(h.scooterId, msg.phoneId, msg.phoneIdentityPublicKey, clock())
                             }

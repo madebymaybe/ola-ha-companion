@@ -1,6 +1,7 @@
 package com.olaha.relay
 
 import com.google.protobuf.ByteString
+import com.olaha.relay.auth.RelayAuth
 import com.olaha.relay.grpc.ERROR_CODE_KEY
 import com.olaha.relay.grpc.RETRY_AFTER_MS_KEY
 import io.grpc.Status
@@ -261,6 +262,89 @@ class RelayIntegrationTest {
             val failure = scooter.expectFailure() as StatusException
             assertEquals(Status.Code.FAILED_PRECONDITION, failure.status.code)
             assertEquals("protocol_version_unsupported", failure.trailers?.get(ERROR_CODE_KEY))
+        }
+    }
+
+    @Test
+    fun authenticatedScooterAndPhoneCompleteRelayRoundTrip(): Unit = runBlocking {
+        val relayKeys = RelayAuth.generateKeyPair()
+        val scooterKeys = RelayAuth.generateKeyPair()
+        val phoneKeys = RelayAuth.generateKeyPair()
+        RelayHarness(
+            relayPrivateKey = relayKeys.privateKey,
+            relayId = bytes("relay-auth-test").toByteArray(),
+            requireStreamAuthentication = true,
+        ).use { h ->
+            val scooter = h.scooterStream()
+            scooter.openScooter(scooterId, scooterKeys, relayKeys.publicKey)
+            assertTrue(
+                scooter.registerPhone(
+                    phoneA,
+                    ByteString.copyFrom(phoneKeys.publicKey),
+                ).registered,
+            )
+            val batch = telemetry(scooterId, phoneA, batchId, 1, 5, ciphertext)
+            scooter.upload(batch)
+
+            val phone = h.phoneStream()
+            phone.openPhone(phoneA, phoneKeys, relayKeys.publicKey)
+            val delivery = phone.await { it.hasBatch() }
+            assertEquals(batchId, delivery.batch.batchId)
+            assertArrayEquals(ciphertext, delivery.batch.ciphertext.toByteArray())
+        }
+    }
+
+    @Test
+    fun tamperedStreamAuthenticationIsRejectedForBothRoles(): Unit = runBlocking {
+        val relayKeys = RelayAuth.generateKeyPair()
+        val scooterKeys = RelayAuth.generateKeyPair()
+        val phoneKeys = RelayAuth.generateKeyPair()
+        RelayHarness(
+            relayPrivateKey = relayKeys.privateKey,
+            relayId = bytes("relay-auth-test").toByteArray(),
+            requireStreamAuthentication = true,
+        ).use { h ->
+            val tamper: (ByteArray) -> ByteArray = { tag ->
+                tag.copyOf().also { it[0] = (it[0] + 1).toByte() }
+            }
+
+            val scooter = h.scooterStream()
+            scooter.openScooter(scooterId, scooterKeys, relayKeys.publicKey, tamper)
+            val scooterFailure = scooter.expectFailure() as StatusException
+            assertEquals(Status.Code.UNAUTHENTICATED, scooterFailure.status.code)
+            assertEquals("auth_failed", scooterFailure.trailers?.get(ERROR_CODE_KEY))
+
+            val validScooter = h.scooterStream()
+            validScooter.openScooter(scooterId, scooterKeys, relayKeys.publicKey)
+            validScooter.registerPhone(phoneA, ByteString.copyFrom(phoneKeys.publicKey))
+
+            val phone = h.phoneStream()
+            phone.openPhone(phoneA, phoneKeys, relayKeys.publicKey, tamper)
+            val phoneFailure = phone.expectFailure() as StatusException
+            assertEquals(Status.Code.UNAUTHENTICATED, phoneFailure.status.code)
+            assertEquals("auth_failed", phoneFailure.trailers?.get(ERROR_CODE_KEY))
+        }
+    }
+
+    @Test
+    fun malformedPhoneIdentityIsRejectedWhenAuthenticationIsRequired(): Unit = runBlocking {
+        val relayKeys = RelayAuth.generateKeyPair()
+        val scooterKeys = RelayAuth.generateKeyPair()
+        RelayHarness(
+            relayPrivateKey = relayKeys.privateKey,
+            relayId = bytes("relay-auth-test").toByteArray(),
+            requireStreamAuthentication = true,
+        ).use { h ->
+            val scooter = h.scooterStream()
+            scooter.openScooter(scooterId, scooterKeys, relayKeys.publicKey)
+            scooter.send(
+                com.olaha.sync.v1.ScooterFrame.newBuilder().setRegisterPhone(
+                    com.olaha.sync.v1.RegisterPhone.newBuilder().setPhoneId(phoneA),
+                ).build(),
+            )
+            val failure = scooter.expectFailure() as StatusException
+            assertEquals(Status.Code.UNAUTHENTICATED, failure.status.code)
+            assertEquals("auth_failed", failure.trailers?.get(ERROR_CODE_KEY))
         }
     }
 
