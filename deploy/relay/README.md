@@ -59,13 +59,28 @@ mv /opt/ola-relay.prev-<timestamp> /opt/ola-relay
 systemctl start ola-relay
 ```
 
+## TLS endpoint
+
+Public endpoint: `85743642.xyz:443` (Let's Encrypt certificate, renewed by
+certbot's systemd timer). Topology:
+
+```
+devices ──TLS/HTTP2──> nginx :443 ──h2c gRPC──> 127.0.0.1:50051 (relay)
+```
+
+- DNS: A record `85743642.xyz -> 95.135.166.158` at Namecheap, no AAAA.
+- `deploy/relay/nginx-ola-relay.conf` is the nginx site.
+- The provider's automatic SSL proxy could not carry gRPC (HTTP/2 with
+  trailers); it only forwards HTTP/1.1, so TLS is terminated on the VPS.
+- `ufw` allows only `22`, `80`, `443`; `50051` is loopback-only.
+- Devices use relay host `85743642.xyz`, port `443`, TLS on
+  (`relay_host`/`relay_port`/`relay_tls` prefs on the phone app and the
+  scooter's `ola_companion` prefs).
+
 ## Pending
 
-- [ ] Buy a domain and point it at the provider's auto-SSL reverse proxy.
-- [ ] Confirm the provider proxy speaks gRPC/HTTP2; otherwise run Caddy with
-      `grpc` handling on the VPS.
-- [ ] Once TLS is in front: bind the relay to `127.0.0.1`, remove the public
-      `50051/tcp` ufw rule, and update the relay endpoint in the apps.
+- [ ] Remove `85743642.xyz` from the AIC dashboard's VPS custom domains so
+      the old HTTP/1.1 route is not used.
 - [ ] Implement real relay stream authentication (`docs/SECURITY_CONTRACT.md`);
       the current auth is a placeholder.
 - [ ] Provider API automation (DNS, firewall, snapshots) once an API key is

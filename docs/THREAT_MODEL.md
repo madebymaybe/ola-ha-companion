@@ -69,8 +69,11 @@ Host (`95.135.166.158`, Ubuntu 24.04):
 
 - SSH: key-only; `PermitRootLogin prohibit-password`;
   `PasswordAuthentication no`; `KbdInteractiveAuthentication no`.
-- `ufw` active: deny incoming by default; allow `22/tcp` and `50051/tcp`
-  (the latter is temporary until the TLS proxy exists).
+- `ufw` active: deny incoming by default; allow `22/tcp`, `80/tcp` (ACME
+  renewal) and `443/tcp` only. The relay binds `127.0.0.1:50051` and is not
+  publicly reachable.
+- TLS at nginx (`85743642.xyz`, Let's Encrypt) terminating HTTP/2 and
+  proxying gRPC to the relay over loopback.
 - `unattended-upgrades` installed and enabled; pending updates applied.
 - Relay runs as dedicated `ola` user from `/opt/ola-relay`; install
   directories are no longer world-writable; `relay.conf` is `640`.
@@ -88,15 +91,13 @@ Relay design:
    `50051` and speaks the protocol can open streams. This is the top gap;
    the real X25519 challenge-response from `docs/SECURITY_CONTRACT.md` must
    land before the relay is treated as safe.
-2. **No TLS in front of the relay yet.** The provider can terminate TLS on a
-   domain; until then plaintext gRPC is exposed. The relay should then bind
-   loopback (or the proxy's address) and `50051` should be closed publicly.
-3. **No connection limits on the Netty server** (concurrent calls, idle
-   connections, keepalive abuse) until the hardening change lands.
-4. **No domain purchased yet**, so no certificate / stable endpoint.
-5. **Pairing/encryption are not fully implemented**; the phone currently
+2. ~~No TLS in front of the relay~~ — resolved: nginx terminates TLS on
+   `85743642.xyz:443`, the relay is loopback-only and `50051` is closed.
+3. ~~No connection limits on the Netty server~~ — resolved: concurrent
+   calls, idle/age caps and keepalive policy are configured.
+4. **Pairing/encryption are not fully implemented**; the phone currently
    trusts the relay configuration it is given.
-6. No log aggregation or disk-space alerting on the VPS.
+5. No log aggregation or disk-space alerting on the VPS.
 
 ## Residual risks accepted for beta
 
