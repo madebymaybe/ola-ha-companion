@@ -36,8 +36,10 @@ separate, experimental Bluetooth lock/unlock feature — see the FAQ in
 ## Downloads
 
 - **Android phone:** S1 Scope app —
-  [`s1scope-mobile` releases](https://github.com/madebymaybe/s1scope-mobile/releases)
-  (package `com.s1scope.mobile`). First public release is being prepared.
+  [download beta APK v0.1.1](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.1/s1scope-mobile-0.1.1-phone.apk)
+  ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases))
+  (package `com.s1scope.mobile`; Android 10 or newer). Earlier debug-signed
+  installs must be uninstalled once before installing this release-signed APK.
 - **Scooter head unit:** telemetry service —
   [`ola-ha` latest release](https://github.com/madebymaybe/ola-ha/releases/latest)
   (package `com.olaha.telemetry`). Install this one only on the head unit,

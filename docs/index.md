@@ -29,12 +29,14 @@ There are two different apps. Install each one only on its own device.
 
 | Your device | Get this | Do not install it on |
 | --- | --- | --- |
-| Android phone | **S1 Scope app** — [latest releases](https://github.com/madebymaybe/s1scope-mobile/releases) (package `com.s1scope.mobile`) | The scooter head unit |
+| Android phone | **S1 Scope app** — [download beta APK](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.1/s1scope-mobile-0.1.1-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
 | Scooter head unit | **Scooter telemetry service** — [latest release in ola-ha](https://github.com/madebymaybe/ola-ha/releases/latest) (package `com.olaha.telemetry`) | Your phone |
 
-The phone app's first public release is still being prepared. Until it
-appears on the releases page, use the scooter-service download above only
-for the head unit — do not sideload it on your phone.
+The phone app beta is available now for Android 10 or newer. If you had an
+earlier debug build installed, back up your ride history in the app and
+uninstall it once before installing this release-signed APK — the two builds
+use different signing keys. Use the scooter-service download only for the
+head unit; do not sideload it on your phone.
 
 ## How it connects — at home, away, or both
 
