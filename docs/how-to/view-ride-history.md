@@ -16,8 +16,7 @@ This guide shows you how to open rides in S1Scope Mobile.
 2. Open **Ride history** (from the live screen's **History** button, or the
    history entry on the connect screen).
 
-> 📷 **Screenshot to capture:** the **Ride history** list. See
-> [../images/README.md](../images/README).
+![Ride history screen showing synced history and rides recorded on this phone](../images/ride-history.png)
 
 ### 2. If you see no rides
 

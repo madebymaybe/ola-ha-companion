@@ -31,8 +31,7 @@ read-only. You do not need an Ola account — S1Scope never uses one.
 3. If no scooter is found, see
    [How to Connect Your Phone to Your Scooter](how-to/connect-to-scooter).
 
-> 📷 **Screenshot to capture:** the setup screen showing **Nearby scooters**
-> and **Scan pairing QR**. See [images/README.md](images/README).
+![S1Scope Mobile setup screen showing Nearby scooters, Scan pairing QR and the pairing-code field](images/setup-screen.png)
 
 ## Step 3: Pair with the 6-digit code
 

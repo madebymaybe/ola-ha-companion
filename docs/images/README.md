@@ -1,34 +1,24 @@
 # Guide screenshots
 
-The user guides mark where screenshots belong, but **no screenshots are
-captured yet** — the guides are written from the current app's screens and
-labels, not from device captures. Do not publish screenshot images until
-they are captured from the shipped app; until then the guides' text notes
-stand in for the images (there are intentionally no broken image links).
+These screenshots are embedded in the user guides and were captured from
+S1Scope Mobile beta builds. The images are intentionally kept under
+`docs/images/` and use relative links from the guides.
 
-## How to capture each screenshot
-
-Run the current S1Scope Mobile app on a real phone, open the screen named below,
-and save the screenshot with the exact file name shown, in this folder.
-Then replace the guide's text note with a normal image link.
-
-| File | Screen to capture | What it should show |
+| File | Used in | What it shows |
 | --- | --- | --- |
-| `setup-screen.png` | S1Scope Mobile setup screen | **Nearby scooters**, **Scan pairing QR**, and the pairing-code field |
-| `live-telemetry.png` | Live screen | **Live telemetry** status and readings |
-| `ride-history.png` | Ride history | The ride list, or "No rides recorded yet." if empty |
-| `ride-details.png` | Ride details | A ride summary with its recorded readings |
-| `connection-settings.png` | Connection settings | **Developer relay** card with **Connect to developer's relay**, plus relay sync status |
+| `setup-screen.png` | [Getting Started](../getting-started), [Connect guide](../how-to/connect-to-scooter) | Setup screen with **Nearby scooters**, **Scan pairing QR**, pairing-code field and the developer-relay option |
+| `live-telemetry.png` | [First live ride tutorial](../tutorials/first-live-ride) | **Live telemetry** status, battery, range, odometer and lock state (location map redacted) |
+| `ride-history.png` | [View ride history](../how-to/view-ride-history) | Synced history and rides recorded on this phone |
+| `ride-details.png` | [First live ride tutorial](../tutorials/first-live-ride) | Ride summary with duration, distance, speed, battery, efficiency and pack voltage readings (pack trail redacted) |
+| `connection-settings.png` | [Use remote sync](../how-to/enable-relay-sync) | **Connection settings** with the **Developer relay** card, relay host and sync status |
 
-Suggested image links, once captured (paths relative to each guide):
+## Updating or adding a screenshot
 
-- From `docs/getting-started.md`: `images/<file>.png`
-- From `docs/how-to/*.md` and `docs/tutorials/*.md`: `../images/<file>.png`
-
-## Before publishing screenshots
-
-1. Hide or crop out any real API key or pairing code. Never publish either.
-2. Check every step in the guides against the live app. Update the wording
-   if a label has changed.
-3. Remove the "Screenshot to capture" notes once the real image is in
-   place.
+1. Run the current S1Scope Mobile app on a real phone and capture the screen
+   the guide describes.
+2. Hide or crop out any real API key, pairing code, phone ID, location map, or
+   personal data. Never publish those.
+3. Save with the same file name in this folder and check the guide wording
+   still matches the app labels.
+4. If a guide step changes, add or replace the matching image link in the
+   guide and update the table above.

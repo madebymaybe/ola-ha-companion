@@ -17,8 +17,7 @@ This guide shows you how to pair S1Scope Mobile with your scooter.
 Open **S1Scope Mobile** and stay on the setup screen. Scooter search only runs
 while this screen is open.
 
-> 📷 **Screenshot to capture:** the setup screen with **Nearby scooters**
-> listed. See [../images/README.md](../images/README).
+![S1Scope Mobile setup screen with Nearby scooters and Scan pairing QR](../images/setup-screen.png)
 
 ### 2. Find your scooter
 

@@ -39,6 +39,8 @@ This fills in the developer relay address (with TLS), turns relay sync on,
 and prefers the relay over the local scooter connection. Tap
 **Save & connect** if the app asks you to save.
 
+![Connection settings screen showing the Developer relay card, relay host and sync status](../images/connection-settings.png)
+
 Good to know, in the app's own words: the relay uses TLS and authenticated
 device streams, but payload-level end-to-end encryption is not implemented
 yet. The relay is run by the developer — not by Ola — and a relay operator

@@ -13,8 +13,7 @@ S1Scope Node running
 The live screen with your scooter's status and readings — battery, range,
 odometer, and grouped readings below.
 
-> 📷 **Screenshot to capture:** the **Live telemetry** screen of the current
-> app. See [../images/README.md](../images/README).
+![Live telemetry screen showing connected status, battery, range, odometer and lock state](../images/live-telemetry.png)
 
 ## Step 1: Connect your phone
 
@@ -47,8 +46,7 @@ the scooter — you do not have to stare at this screen for the whole ride.
 2. Tap your ride in the list.
 3. Check its summary and the readings recorded for it.
 
-> 📷 **Screenshot to capture:** a ride in **Ride details**. See
-> [../images/README.md](../images/README).
+![Ride summary screen with duration, distance, speed, battery, efficiency and pack voltage readings](../images/ride-details.png)
 
 ## Step 5: Finish
 
