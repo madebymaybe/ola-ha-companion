@@ -26,17 +26,37 @@ $destination = Join-Path $LocalBackupRoot $latest
 if (-not (Test-Path (Join-Path $destination "manifest.json"))) {
     $staging = Join-Path $LocalBackupRoot ".inprogress-$latest"
     if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
-    & scp -i $KeyPath -o BatchMode=yes -r "root@${VpsHost}:$RemoteBackupRoot/$latest" $staging 2>&1 | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-        throw "scp failed while copying $latest"
+    New-Item -ItemType Directory -Force -Path $staging | Out-Null
+    $remoteArchive = "/tmp/s1scope-relay-backup-$latest.tar.gz"
+    $localArchive = Join-Path $staging "$latest.tar.gz"
+    try {
+        # Archive once on the VPS: copying thousands of small files one-by-one
+        # over a high-latency link is much slower than one streamed tarball.
+        Invoke-Ssh "tar -czf $remoteArchive -C $RemoteBackupRoot $latest && chmod 600 $remoteArchive" | Out-Null
+        & scp -i $KeyPath -o BatchMode=yes "root@${VpsHost}:$remoteArchive" $localArchive 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            throw "scp failed while copying $latest archive"
+        }
+    } finally {
+        try { Invoke-Ssh "rm -f $remoteArchive" | Out-Null } catch { }
     }
-    $manifest = Get-Content (Join-Path $staging "manifest.json") -Raw | ConvertFrom-Json
+    & tar -xzf $localArchive -C $staging
+    if ($LASTEXITCODE -ne 0) {
+        throw "tar failed while extracting $latest archive"
+    }
+    Remove-Item $localArchive -Force
+    $extracted = Join-Path $staging $latest
+    $manifestPath = Join-Path $extracted "manifest.json"
+    if (-not (Test-Path $manifestPath)) {
+        throw "pulled backup $latest has no manifest.json"
+    }
+    $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
     if ($manifest.db_integrity -ne "ok") {
-        Remove-Item $staging -Recurse -Force
         throw "pulled backup failed manifest integrity check"
     }
     if (Test-Path $destination) { Remove-Item $destination -Recurse -Force }
-    Move-Item $staging $destination
+    Move-Item $extracted $destination
+    Remove-Item $staging -Recurse -Force
     Write-Output "pulled new relay backup $latest"
 } else {
     Write-Output "latest relay backup $latest is already present locally"

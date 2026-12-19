@@ -174,12 +174,13 @@ set -a; . /etc/s1scope-relay-monitor.env; set +a
 python3 /opt/s1scope-relay-ops/relay_monitor.py --test-alert
 ```
 
-Offsite copy: `pull-offsite-backup.ps1` pulls the newest snapshot to
-`$HOME\relay-backups\` on the workstation, verifies its `manifest.json`
-integrity, and keeps the newest 3 copies. Run it manually or register it as a
-daily Windows Scheduled Task (for example at 09:00) while the workstation is
-typically on. Keep the local copies user-only because relay data is not yet
-payload-encrypted at rest on the server.
+Offsite copy: `pull-offsite-backup.ps1` archives the newest snapshot on the
+VPS, pulls that single tarball to `$HOME\relay-backups\` on the workstation,
+extracts it, verifies `manifest.json` integrity, and keeps the newest 3 copies.
+It is registered as the daily **S1Scope Relay Offsite Backup** Windows
+Scheduled Task at 09:00 (interactive logon; if the workstation is off, run the
+script manually later). Keep the local copies user-only because relay data is
+not yet payload-encrypted at rest on the server.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\pull-offsite-backup.ps1
@@ -190,7 +191,7 @@ powershell -ExecutionPolicy Bypass -File .\pull-offsite-backup.ps1
 - [x] Local daily relay backups with integrity checks and retention.
 - [x] Relay health/disk/quota/TLS/backup monitoring with ntfy alerts.
 - [x] Add offsite pull script (`pull-offsite-backup.ps1`) with integrity check and local retention.
-- [ ] Register the offsite pull as a daily Scheduled Task on a workstation that is usually on (or move to cloud storage with credentials).
+- [x] Register the offsite pull as a daily Scheduled Task on the workstation (**S1Scope Relay Offsite Backup**, 09:00). Future: move to cloud storage if an always-on destination is desired.
 - [ ] Remove `85743642.xyz` from the AIC dashboard's VPS custom domains so
       the old HTTP/1.1 route is not used.
 - [ ] Automate pairing/identity provisioning (`docs/SECURITY_CONTRACT.md`);
