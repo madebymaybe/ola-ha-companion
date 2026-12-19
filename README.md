@@ -48,23 +48,29 @@ working:
 | Home Assistant | S1Scope for Home Assistant | repo `ola-ha`, integration domain `ola_scooter`, pairing URI `ola-scooter://` |
 | User guide | S1Scope User Guide | repo `ola-ha-companion` |
 
-Until the next S1Scope Node release, the current scooter build is still
-linked from the legacy `ola-ha` releases page; future Node builds publish from
-`s1scope-node`.
+## Support and security
+
+There is no support email or chat. Report bugs and ask questions in the
+[S1Scope issue tracker](https://github.com/madebymaybe/ola-ha-companion/issues).
+For security problems, do not open a public issue — use
+[private vulnerability reporting](https://github.com/madebymaybe/ola-ha-companion/security/advisories/new).
+See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
 
 ## Downloads
 
 - **Android phone:** S1Scope Mobile —
-  [download beta APK v0.1.1](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.1/s1scope-mobile-0.1.1-phone.apk)
+  [download beta APK v0.1.3](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.3/s1scope-mobile-0.1.3-phone.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases))
-  (package `com.s1scope.mobile`; Android 10 or newer). The current v0.1.1 APK
-  still shows the older **S1 Scope** launcher label; the next update will
-  rename it to **S1Scope Mobile**. Earlier debug-signed installs must be
-  uninstalled once before installing this release-signed APK.
+  (package `com.s1scope.mobile`; Android 10 or newer). Release-signed v0.1.1
+  and v0.1.2 installs can update directly; earlier debug-signed installs must
+  be uninstalled once before installing this release-signed APK. The app checks
+  `docs/releases.json` at launch and under **Settings → App updates**.
 - **Scooter head unit:** S1Scope Node —
-  [latest Node release](https://github.com/madebymaybe/ola-ha/releases/latest)
-  (package `com.olaha.telemetry`). Install this one only on the head unit,
-  never on your phone.
+  [download beta APK v0.3.8](https://github.com/madebymaybe/s1scope-node/releases/download/v0.3.8/s1scope-node-0.3.8-scooter.apk)
+  ([all releases](https://github.com/madebymaybe/s1scope-node/releases))
+  (package `com.olaha.telemetry`). Release-signed v0.3.7 installs can update
+  directly; debug-signed installs need one uninstall/reinstall. Install this
+  one only on the head unit, never on your phone.
 
 ## Project layout (this repo)
 

@@ -29,20 +29,20 @@ There are two different apps. Install each one only on its own device.
 
 | Your device | Get this | Do not install it on |
 | --- | --- | --- |
-| Android phone | **S1Scope Mobile** — [download beta APK](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.1/s1scope-mobile-0.1.1-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
-| Scooter head unit | **S1Scope Node** — [latest Node release](https://github.com/madebymaybe/ola-ha/releases/latest) (package `com.olaha.telemetry`) | Your phone |
+| Android phone | **S1Scope Mobile** — [download beta APK](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.3/s1scope-mobile-0.1.3-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
+| Scooter head unit | **S1Scope Node** — [download beta APK](https://github.com/madebymaybe/s1scope-node/releases/download/v0.3.8/s1scope-node-0.3.8-scooter.apk) ([all releases](https://github.com/madebymaybe/s1scope-node/releases)) (package `com.olaha.telemetry`) | Your phone |
 
-The S1Scope Mobile beta is available now for Android 10 or newer. The current
-v0.1.1 APK still shows the older **S1 Scope** launcher label; the next update
-will rename it to **S1Scope Mobile**. If you had an earlier debug build
-installed, back up your ride history in the app and uninstall it once before
-installing this release-signed APK — the two builds use different signing
-keys. Use the S1Scope Node download only for the head unit; do not sideload it
-on your phone.
+The S1Scope Mobile beta is available now for Android 10 or newer. If you had
+an earlier debug build installed, back up your ride history in the app and
+uninstall it once before installing this release-signed APK — the two builds
+use different signing keys. Release-signed v0.1.1 and v0.1.2 installs can update
+directly. Use the S1Scope Node download only for the head unit; do not sideload it on
+your phone. Earlier release-signed Node v0.3.7 installs can update directly;
+debug-signed Node installs need one uninstall/reinstall.
 
-Until the next S1Scope Node release, the current scooter build is still hosted
-on the legacy `ola-ha` releases page; future Node builds publish from
-`s1scope-node`.
+S1Scope Mobile checks for newer releases at launch and under
+**Settings → App updates**; see the
+[FAQ](faq#how-do-i-update-s1scope-mobile) for how updates are installed.
 
 ## How it connects — at home, away, or both
 
@@ -113,8 +113,10 @@ details.
 - 📚 [Getting Started](getting-started)
 - 📚 [How to view ride history](how-to/view-ride-history)
 
-There is no support email or chat for this project. Ask the person who
-installed S1Scope for you, or check the guides above.
+There is no support email or chat. This is a community beta: check the guides
+above, report a bug in the [S1Scope issue tracker](https://github.com/madebymaybe/ola-ha-companion/issues),
+or ask a question there. For security problems, do not open a public issue —
+use [private vulnerability reporting](https://github.com/madebymaybe/ola-ha-companion/security/advisories/new).
 
 ---
 GPL-3.0 · Independent community project — not affiliated with, endorsed by,

@@ -72,5 +72,7 @@ while this screen stays open, and rides also appear in your ride history.
 - 📚 [Frequently Asked Questions](faq)
 - 🏠 [S1Scope for Home Assistant setup](https://github.com/madebymaybe/ola-ha)
 
-There is no support email or chat for this project. Ask the person who
-installed S1Scope for you, or check the guides above.
+There is no support email or chat. This is a community beta: check the guides
+above, report a bug in the [S1Scope issue tracker](https://github.com/madebymaybe/ola-ha-companion/issues),
+or ask a question there. For security problems, do not open a public issue —
+use [private vulnerability reporting](https://github.com/madebymaybe/ola-ha-companion/security/advisories/new).

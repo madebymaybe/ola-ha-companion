@@ -1,0 +1,21 @@
+[Unit]
+Description=S1Scope Relay health monitor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+EnvironmentFile=/etc/s1scope-relay-monitor.env
+StateDirectory=s1scope-relay-monitor
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 /opt/s1scope-relay-ops/relay_monitor.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/s1scope-relay-monitor
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true

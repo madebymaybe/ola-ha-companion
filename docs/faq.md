@@ -63,6 +63,16 @@ Ride history is stored on your phone. The app's Connection settings include
 **Backup & restore history** options. If you unpair a scooter, the app asks
 whether to keep or delete its history.
 
+### How do I update S1Scope Mobile?
+
+S1Scope Mobile checks the [release manifest](releases.json) at launch and
+shows an **Update available** dialog when a newer version exists. You can also
+open **Settings → App updates → Check for updates** at any time. Updates are
+never installed silently: tap **Open download**, open the downloaded APK, and
+confirm the Android install prompt. Back up your ride history first if you
+want an extra copy. Android may ask you to allow installing unknown apps for
+your browser or file manager.
+
 ### How often do readings update?
 
 About every 2 seconds while the live screen is open. Rides can also arrive
@@ -146,11 +156,24 @@ sync on**.
 
 Your API key is stored on your phone. Keep your phone's lock screen on.
 
+## Reporting problems
+
+- **Bug or question:** open an issue in the
+  [S1Scope issue tracker](https://github.com/madebymaybe/ola-ha-companion/issues).
+  Include your app version when known, your phone/Android version or scooter
+  model, and whether you use local Wi-Fi or a relay.
+- **Security issue:** do not open a public issue. Use
+  [private vulnerability reporting](https://github.com/madebymaybe/ola-ha-companion/security/advisories/new).
+  Never post API keys, pairing codes, relay private keys, backup files, or
+  screenshots containing real device data publicly.
+
 ## Still Have Questions?
 
 - 📚 [Getting Started](getting-started)
 - 📚 [Home](index)
 - 🏠 [S1Scope for Home Assistant](https://github.com/madebymaybe/ola-ha)
 
-There is no support email or chat for this project. Ask the person who
-installed S1Scope for you, or check the guides above.
+There is no support email or chat. This is a community beta: check the guides
+above, report a bug in the [S1Scope issue tracker](https://github.com/madebymaybe/ola-ha-companion/issues),
+or ask a question there. For security problems, do not open a public issue —
+use [private vulnerability reporting](https://github.com/madebymaybe/ola-ha-companion/security/advisories/new).
