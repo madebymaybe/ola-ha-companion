@@ -1,0 +1,156 @@
+# Frequently Asked Questions (FAQ)
+
+## Getting connected
+
+### Do I need an account?
+
+No. There is no sign-up and no password, and S1 Scope never uses an Ola
+account. You pair your phone with your own scooter using either:
+
+- The **6-digit pairing code** shown on the head unit (works only once), or
+- The **API key** shown on the head unit, under manual entry.
+
+See [Getting Started](getting-started).
+
+### How does the phone find my scooter?
+
+On your home Wi-Fi, S1 Scope searches for nearby scooters automatically —
+tap yours under **Nearby scooters**, or tap **Scan pairing QR** and scan the
+code on the head unit. Typing the host and port by hand is still available
+under **Advanced: manual entry**.
+
+### My phone cannot find or reach the scooter. What should I check?
+
+1. Is your phone on the same Wi-Fi network as the scooter, or connected to
+   the scooter hotspot?
+2. Is the scooter telemetry service running on the head unit?
+3. Stay on the setup screen — searching only runs while it is open.
+4. Or use **Advanced: manual entry** with the host (for example
+   `192.168.1.42`) and port (`8765` unless the head unit shows another),
+   then tap **Check reachability**.
+
+See [How to Connect Your Phone to Your Scooter](how-to/connect-to-scooter).
+
+### Can I scan the QR code on the head unit?
+
+Yes — tap **Scan pairing QR** in S1 Scope and scan the head-unit QR code.
+That is for pairing the phone app. (A phone camera scan does not open Home
+Assistant; Home Assistant uses discovery plus the 6-digit code — see
+[ola-ha](https://github.com/madebymaybe/ola-ha).)
+
+## Features
+
+### What can S1 Scope do?
+
+- Show live scooter readings and status.
+- Record rides and list ride history on your phone.
+- Sync readings through a relay when you are away from home, if you turn
+  that on.
+- Work alongside Home Assistant, which reads the same scooter service on
+  your home network with its own separate pairing.
+
+### Is the phone app read-only?
+
+Core telemetry is read-only: the app reads health, state, and pairing
+responses from the scooter. Current builds also contain a separate,
+experimental Bluetooth lock/unlock feature. Treat that feature as
+experimental, and keep the scooter parked and in sight the first time you
+use it.
+
+### How do I keep or back up my ride history?
+
+Ride history is stored on your phone. The app's Connection settings include
+**Backup & restore history** options. If you unpair a scooter, the app asks
+whether to keep or delete its history.
+
+### How often do readings update?
+
+About every 2 seconds while the live screen is open. Rides can also arrive
+later by syncing with the scooter or a relay.
+
+## Ride history
+
+### Why do I see "No rides recorded yet"?
+
+Nothing has been recorded or synced yet. Connect to the scooter with the
+service running, then open Ride history again.
+
+### Where is my ride history stored?
+
+On your phone. Rides synced from the scooter or a relay are listed there
+too. There is no Ola account involved.
+
+## Remote sync (relay)
+
+### Do I need a relay?
+
+No. On your home Wi-Fi, the direct connection is enough. A relay is only
+for getting readings while you are away from home.
+
+### What is the developer's relay, and how do I turn it on?
+
+It is a relay server run by the project's developer — not by Ola. Tap
+**Connect to developer's relay** on the Connection settings screen (or tick
+**Use developer's relay for remote sync** during first setup). The app
+fills in the address for you; there is nothing to type.
+
+The two choices behave slightly differently: the first-run tick keeps your
+home Wi-Fi preferred with the relay as fallback, while the button prefers
+the relay. Either way, the scooter still needs Wi-Fi to send, and you can
+turn relay sync off again in Connection settings.
+
+### Can I run my own relay instead?
+
+Yes — that is the advanced option. See
+[Run Your Own Relay](how-to/run-your-own-relay), then Path B in
+[How to Use Remote Sync](how-to/enable-relay-sync#path-b-your-own-relay-advanced).
+
+### What does an "advisory gap" message mean?
+
+It means the app noticed a missing stretch of readings and is telling you
+about it. It does not, by itself, mean readings were lost for good. Check
+**Sync status** on the Connection settings screen.
+
+## Home Assistant
+
+### Does S1 Scope work with Home Assistant?
+
+Yes. The scooter service serves Home Assistant on your home network
+(mDNS `_ola-telemetry._tcp`), and Home Assistant pairs separately with its
+own fresh 6-digit code from the head unit. Phone pairing, Home Assistant
+pairing, and any relay are independent — you can use any combination.
+
+Full setup lives with the integration:
+[`madebymaybe/ola-ha`](https://github.com/madebymaybe/ola-ha).
+
+## Privacy and safety
+
+### Does S1 Scope send my readings to Ola?
+
+No. S1 Scope does not use Ola's cloud, app, or account. Readings go to your
+phone, either directly at home or through a relay **only if you turn relay
+sync on**.
+
+### If readings pass through a relay, who can see what?
+
+- **No relay (home Wi-Fi only):** readings stay between your scooter and
+  your phone on your own network. Use only a network you trust — this
+  connection is not encrypted like a bank website — and never expose the
+  scooter port (`8765`) to the internet.
+- **Developer's relay:** readings pass through a server run by the
+  developer (not Ola) over TLS with authenticated device streams. A relay
+  operator can still see connection times, addresses, and traffic volume,
+  and payload-level end-to-end encryption is not implemented yet — so do
+  not treat it as end-to-end private.
+- **Your own relay:** the operator above is you.
+
+Your API key is stored on your phone. Keep your phone's lock screen on.
+
+## Still Have Questions?
+
+- 📚 [Getting Started](getting-started)
+- 📚 [Home](index)
+- 🏠 [Home Assistant integration](https://github.com/madebymaybe/ola-ha)
+
+There is no support email or chat for this project. Ask the person who
+installed S1 Scope for you, or check the guides above.

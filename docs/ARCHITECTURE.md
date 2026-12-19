@@ -1,8 +1,16 @@
 # Architecture
 
-**Status: agreed design; implementation is not complete.** The phone app and
-relay do not exist yet. `scooter-service/app/src/main/proto/sync.proto` is an
-initial transport contract, not a working sync implementation.
+**Status: historical design from the combined checkout.** The components
+described here have since been implemented and split across repositories —
+the phone app and relay live in `madebymaybe/s1scope-mobile`, the head-unit
+service in `madebymaybe/s1scope-node`, shared protocol/design documents in
+`madebymaybe/s1scope-protocol`, and the Home Assistant integration in
+`madebymaybe/ola-ha`. Where this document and those repositories differ,
+the repositories win. Statements below about intended behavior (for
+example, encrypted sync) describe the design goal at the time of writing,
+not necessarily shipped behavior; see the
+[project site](index#honest-limits-before-you-start) for current
+limits.
 
 ## Intended data flow
 
@@ -45,7 +53,7 @@ uses the local network; it must not expose the local API to the internet.
 The selected cryptographic direction is libsodium with X25519 key agreement
 and ChaCha20-Poly1305 authenticated encryption, using library APIs rather than
 custom primitives. The detailed protocol proposal is recorded in
-[`SECURITY_CONTRACT.md`](SECURITY_CONTRACT.md); it must receive independent
+[`SECURITY_CONTRACT.md`](SECURITY_CONTRACT); it must receive independent
 review and pass cross-platform test vectors before production encryption code
 is enabled. Phone private keys should be protected by Android Keystore. The
 relay must not be able to decrypt telemetry.
