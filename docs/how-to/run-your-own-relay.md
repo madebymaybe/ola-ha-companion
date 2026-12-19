@@ -1,10 +1,10 @@
 # Run Your Own Relay (Advanced)
 
-This guide is for people who want to run their own relay server, so their
+This guide is for people who want to run their own S1Scope Relay server, so their
 phone can get scooter readings while away from home without using anyone
 else's server.
 
-If you do not want to run a server, use the developer's relay instead —
+If you do not want to run a server, use the developer's S1Scope Relay instead —
 see [How to Use Remote Sync](enable-relay-sync). Server operation
 details belong in the
 [relay manual](https://github.com/madebymaybe/s1scope-mobile/blob/main/relay/README.md);

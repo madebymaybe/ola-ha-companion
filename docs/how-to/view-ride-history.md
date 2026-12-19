@@ -1,6 +1,6 @@
 # How to View Your Ride History
 
-This guide shows you how to open rides in S1 Scope.
+This guide shows you how to open rides in S1Scope Mobile.
 
 ## Before You Start
 
@@ -12,7 +12,7 @@ This guide shows you how to open rides in S1 Scope.
 
 ### 1. Open Ride history
 
-1. Open **S1 Scope**.
+1. Open **S1Scope Mobile**.
 2. Open **Ride history** (from the live screen's **History** button, or the
    history entry on the connect screen).
 
@@ -25,7 +25,7 @@ You will see "No rides recorded yet. Connect to the scooter to start one."
 when nothing has been recorded or synced yet.
 
 1. Go back and connect to the scooter.
-2. Ride with the scooter service running, then open Ride history again.
+2. Ride with S1Scope Node running, then open Ride history again.
 
 ### 3. Open a ride
 
@@ -53,7 +53,7 @@ connect screen.
 
 **Problem**: A ride is missing
 
-- Make sure the scooter service was running during that ride.
+- Make sure S1Scope Node was running during that ride.
 - Reconnect and give sync a few moments, then open Ride history again.
 - If you use a relay, check the ride did not need the scooter to be on
   Wi-Fi — see [How to Use Remote Sync](enable-relay-sync).
@@ -65,7 +65,7 @@ connect screen.
 
 ## Related Guides
 
-- [Getting Started with S1 Scope](../getting-started)
+- [Getting Started with S1Scope Mobile](../getting-started)
 - [How to Connect Your Phone to Your Scooter](connect-to-scooter)
 - [Tutorial: Your First Live Ride](../tutorials/first-live-ride)
 - [Frequently Asked Questions](../faq)

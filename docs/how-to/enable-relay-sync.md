@@ -15,7 +15,7 @@ scooter is offline, readings sync later when it is back on Wi-Fi.
 - Your phone has paired with your scooter over your home Wi-Fi at least
   once. Pairing first is required: the phone sends the relay settings to
   the scooter over that local connection.
-- The scooter service is running.
+- S1Scope Node is running.
 
 ## Path A: Developer's relay (one tap)
 
@@ -31,7 +31,7 @@ relay is used as a fallback when the scooter is not reachable at home.
 
 ### Option 2: Later, from Connection settings
 
-1. Open **S1 Scope**.
+1. Open **S1Scope Mobile**.
 2. Open **Connection settings**.
 3. In the **Developer relay** card, tap **Connect to developer's relay**.
 
@@ -59,7 +59,7 @@ Your phone then only connects directly on your home network.
 Do this only if you (or someone helping you) already run a relay. Full
 server setup: [Run Your Own Relay](run-your-own-relay).
 
-1. Open **S1 Scope** and open **Connection settings**.
+1. Open **S1Scope Mobile** and open **Connection settings**.
 2. In the relay settings, enter the **Relay host** and **Port** you were
    given for your relay.
 3. Turn on **TLS transport** only if your relay uses it.
@@ -80,7 +80,7 @@ online.
 **Problem**: Remote readings do not arrive
 
 - Is the scooter on Wi-Fi? Remote sync cannot work over mobile data.
-- Is the scooter service running?
+- Is S1Scope Node running?
 - For your own relay: check the host, port, and TLS setting match your
   relay, and that the relay itself is up.
 
@@ -97,7 +97,7 @@ online.
 
 ## Related Guides
 
-- [Getting Started with S1 Scope](../getting-started)
+- [Getting Started with S1Scope Mobile](../getting-started)
 - [Run Your Own Relay](run-your-own-relay)
 - [How to View Your Ride History](view-ride-history)
 - [Frequently Asked Questions](../faq)

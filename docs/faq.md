@@ -4,7 +4,7 @@
 
 ### Do I need an account?
 
-No. There is no sign-up and no password, and S1 Scope never uses an Ola
+No. There is no sign-up and no password, and S1Scope Mobile never uses an Ola
 account. You pair your phone with your own scooter using either:
 
 - The **6-digit pairing code** shown on the head unit (works only once), or
@@ -14,7 +14,7 @@ See [Getting Started](getting-started).
 
 ### How does the phone find my scooter?
 
-On your home Wi-Fi, S1 Scope searches for nearby scooters automatically —
+On your home Wi-Fi, S1Scope Mobile searches for nearby scooters automatically —
 tap yours under **Nearby scooters**, or tap **Scan pairing QR** and scan the
 code on the head unit. Typing the host and port by hand is still available
 under **Advanced: manual entry**.
@@ -23,7 +23,7 @@ under **Advanced: manual entry**.
 
 1. Is your phone on the same Wi-Fi network as the scooter, or connected to
    the scooter hotspot?
-2. Is the scooter telemetry service running on the head unit?
+2. Is S1Scope Node running on the head unit?
 3. Stay on the setup screen — searching only runs while it is open.
 4. Or use **Advanced: manual entry** with the host (for example
    `192.168.1.42`) and port (`8765` unless the head unit shows another),
@@ -33,20 +33,20 @@ See [How to Connect Your Phone to Your Scooter](how-to/connect-to-scooter).
 
 ### Can I scan the QR code on the head unit?
 
-Yes — tap **Scan pairing QR** in S1 Scope and scan the head-unit QR code.
+Yes — tap **Scan pairing QR** in S1Scope Mobile and scan the head-unit QR code.
 That is for pairing the phone app. (A phone camera scan does not open Home
 Assistant; Home Assistant uses discovery plus the 6-digit code — see
-[ola-ha](https://github.com/madebymaybe/ola-ha).)
+[S1Scope for Home Assistant](https://github.com/madebymaybe/ola-ha).)
 
 ## Features
 
-### What can S1 Scope do?
+### What can S1Scope Mobile do?
 
 - Show live scooter readings and status.
 - Record rides and list ride history on your phone.
 - Sync readings through a relay when you are away from home, if you turn
   that on.
-- Work alongside Home Assistant, which reads the same scooter service on
+- Work alongside Home Assistant, which reads the same S1Scope Node service on
   your home network with its own separate pairing.
 
 ### Is the phone app read-only?
@@ -89,7 +89,7 @@ for getting readings while you are away from home.
 
 ### What is the developer's relay, and how do I turn it on?
 
-It is a relay server run by the project's developer — not by Ola. Tap
+It is a hosted S1Scope Relay server run by the project's developer — not by Ola. Tap
 **Connect to developer's relay** on the Connection settings screen (or tick
 **Use developer's relay for remote sync** during first setup). The app
 fills in the address for you; there is nothing to type.
@@ -113,21 +113,21 @@ about it. It does not, by itself, mean readings were lost for good. Check
 
 ## Home Assistant
 
-### Does S1 Scope work with Home Assistant?
+### Does S1Scope Mobile work with Home Assistant?
 
-Yes. The scooter service serves Home Assistant on your home network
+Yes. S1Scope Node serves Home Assistant on your home network
 (mDNS `_ola-telemetry._tcp`), and Home Assistant pairs separately with its
 own fresh 6-digit code from the head unit. Phone pairing, Home Assistant
 pairing, and any relay are independent — you can use any combination.
 
-Full setup lives with the integration:
+Full setup lives with S1Scope for Home Assistant:
 [`madebymaybe/ola-ha`](https://github.com/madebymaybe/ola-ha).
 
 ## Privacy and safety
 
-### Does S1 Scope send my readings to Ola?
+### Does S1Scope Mobile send my readings to Ola?
 
-No. S1 Scope does not use Ola's cloud, app, or account. Readings go to your
+No. S1Scope Mobile does not use Ola's cloud, app, or account. Readings go to your
 phone, either directly at home or through a relay **only if you turn relay
 sync on**.
 
@@ -150,7 +150,7 @@ Your API key is stored on your phone. Keep your phone's lock screen on.
 
 - 📚 [Getting Started](getting-started)
 - 📚 [Home](index)
-- 🏠 [Home Assistant integration](https://github.com/madebymaybe/ola-ha)
+- 🏠 [S1Scope for Home Assistant](https://github.com/madebymaybe/ola-ha)
 
 There is no support email or chat for this project. Ask the person who
-installed S1 Scope for you, or check the guides above.
+installed S1Scope for you, or check the guides above.

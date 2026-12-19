@@ -1,10 +1,10 @@
-# Ola HA Companion
+# S1Scope
 
-Our own companion system for Ola S1 scooters: a scooter-side telemetry
-service, the S1 Scope Android phone app, and an optional relay for remote
-sync. It works over your home network, through a relay you run yourself, or
-through the developer's relay built into the phone app — and it works
-alongside Home Assistant.
+S1Scope is our own system for Ola S1 scooters: the **S1Scope Mobile** Android
+phone app, the **S1Scope Node** scooter-side service, and the optional
+**S1Scope Relay** for remote sync. It works over your home network, through a
+relay you run yourself, or through the developer's relay built into the phone
+app — and it works alongside Home Assistant.
 
 This is an independent community project. It has nothing to do with Ola
 Electric and does not use Ola's cloud, backend, API, or accounts.
@@ -19,10 +19,10 @@ The components are implemented and split across repositories:
 
 | Repository | Contents |
 | --- | --- |
-| [`madebymaybe/s1scope-mobile`](https://github.com/madebymaybe/s1scope-mobile) | S1 Scope Android phone app and the optional relay |
-| [`madebymaybe/s1scope-node`](https://github.com/madebymaybe/s1scope-node) | Android head-unit (scooter) service |
+| [`madebymaybe/s1scope-mobile`](https://github.com/madebymaybe/s1scope-mobile) | S1Scope Mobile Android phone app and optional S1Scope Relay |
+| [`madebymaybe/s1scope-node`](https://github.com/madebymaybe/s1scope-node) | S1Scope Node Android head-unit (scooter) service |
 | [`madebymaybe/s1scope-protocol`](https://github.com/madebymaybe/s1scope-protocol) | Shared record/protocol code and design documents |
-| [`madebymaybe/ola-ha`](https://github.com/madebymaybe/ola-ha) | Home Assistant integration and signed scooter-service releases |
+| [`madebymaybe/ola-ha`](https://github.com/madebymaybe/ola-ha) | S1Scope for Home Assistant integration (legacy repo name) |
 
 This repository is the earlier combined checkout/snapshot the split came
 from. It is kept as a reference and as the home of the user guides in
@@ -33,29 +33,50 @@ Core telemetry is read-only. Current phone-app builds also contain a
 separate, experimental Bluetooth lock/unlock feature — see the FAQ in
 [`docs/faq.md`](docs/faq.md) before using it.
 
+## Names and legacy identifiers
+
+The user-facing names are **S1Scope Mobile**, **S1Scope Node**, **S1Scope
+Relay**, and **S1Scope for Home Assistant**. Some technical identifiers keep
+older names so existing installs, links, and Home Assistant setups keep
+working:
+
+| Component | User-facing name | Legacy/technical identifiers |
+| --- | --- | --- |
+| Phone app | S1Scope Mobile | repo `s1scope-mobile`, package `com.s1scope.mobile` |
+| Scooter app | S1Scope Node | repo `s1scope-node`, package `com.olaha.telemetry`, namespace `com.olaha.service` |
+| Relay | S1Scope Relay | source in `s1scope-mobile/relay`, service/binary `ola-relay` |
+| Home Assistant | S1Scope for Home Assistant | repo `ola-ha`, integration domain `ola_scooter`, pairing URI `ola-scooter://` |
+| User guide | S1Scope User Guide | repo `ola-ha-companion` |
+
+Until the next S1Scope Node release, the current scooter build is still
+linked from the legacy `ola-ha` releases page; future Node builds publish from
+`s1scope-node`.
+
 ## Downloads
 
-- **Android phone:** S1 Scope app —
+- **Android phone:** S1Scope Mobile —
   [download beta APK v0.1.1](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.1/s1scope-mobile-0.1.1-phone.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases))
-  (package `com.s1scope.mobile`; Android 10 or newer). Earlier debug-signed
-  installs must be uninstalled once before installing this release-signed APK.
-- **Scooter head unit:** telemetry service —
-  [`ola-ha` latest release](https://github.com/madebymaybe/ola-ha/releases/latest)
+  (package `com.s1scope.mobile`; Android 10 or newer). The current v0.1.1 APK
+  still shows the older **S1 Scope** launcher label; the next update will
+  rename it to **S1Scope Mobile**. Earlier debug-signed installs must be
+  uninstalled once before installing this release-signed APK.
+- **Scooter head unit:** S1Scope Node —
+  [latest Node release](https://github.com/madebymaybe/ola-ha/releases/latest)
   (package `com.olaha.telemetry`). Install this one only on the head unit,
   never on your phone.
 
 ## Project layout (this repo)
 
-- `scooter-service/` — snapshot of the scooter-side Android service.
-- `phone-app/` — earlier snapshot of the Android companion app. Use the
-  [`s1scope-mobile`](https://github.com/madebymaybe/s1scope-mobile) phone
-  app for current builds and screens.
-- `relay/` — snapshot of the optional relay server. Current relay source
+- `scooter-service/` — snapshot of the S1Scope Node Android service.
+- `phone-app/` — earlier snapshot of the S1Scope Mobile app. Use the
+  [`s1scope-mobile`](https://github.com/madebymaybe/s1scope-mobile) phone app
+  for current builds and screens.
+- `relay/` — snapshot of the optional S1Scope Relay. Current relay source
   lives in `s1scope-mobile/relay/`.
 - `docs/index.md` — project site and user-guide home page.
-- `docs/getting-started.md` — phone-app quick start, with how-to guides, a
-  tutorial, and an FAQ under `docs/how-to/`, `docs/tutorials/`, and
+- `docs/getting-started.md` — S1Scope Mobile quick start, with how-to guides,
+  a tutorial, and an FAQ under `docs/how-to/`, `docs/tutorials/`, and
   `docs/faq.md`.
 - `docs/ARCHITECTURE.md` and the other documents in `docs/` — design and
   security documents from the combined-checkout era. Read their status
@@ -63,7 +84,7 @@ separate, experimental Bluetooth lock/unlock feature — see the FAQ in
 
 ## Source and license
 
-The scooter service was copied from
+The S1Scope Node service was copied from
 [`madebymaybe/ola-ha`](https://github.com/madebymaybe/ola-ha) at commit
 `50e67ddd16fd972fb91bbe2f8c5c32f840491a85` (the merged `master` snapshot used
 when this project was created). It is a snapshot, not a Git submodule, so

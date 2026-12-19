@@ -5,8 +5,8 @@ that ride in your history.
 
 **Time**: 5 minutes
 **Difficulty**: Beginner
-**Prerequisites**: S1 Scope installed on your phone, scooter nearby, scooter
-service running
+**Prerequisites**: S1Scope Mobile installed on your phone, scooter nearby,
+S1Scope Node running
 
 ## What You'll See
 

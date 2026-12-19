@@ -8,13 +8,13 @@ stand in for the images (there are intentionally no broken image links).
 
 ## How to capture each screenshot
 
-Run the current S1 Scope app on a real phone, open the screen named below,
+Run the current S1Scope Mobile app on a real phone, open the screen named below,
 and save the screenshot with the exact file name shown, in this folder.
 Then replace the guide's text note with a normal image link.
 
 | File | Screen to capture | What it should show |
 | --- | --- | --- |
-| `setup-screen.png` | S1 Scope setup screen | **Nearby scooters**, **Scan pairing QR**, and the pairing-code field |
+| `setup-screen.png` | S1Scope Mobile setup screen | **Nearby scooters**, **Scan pairing QR**, and the pairing-code field |
 | `live-telemetry.png` | Live screen | **Live telemetry** status and readings |
 | `ride-history.png` | Ride history | The ride list, or "No rides recorded yet." if empty |
 | `ride-details.png` | Ride details | A ride summary with its recorded readings |

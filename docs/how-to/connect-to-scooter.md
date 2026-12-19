@@ -1,10 +1,10 @@
 # How to Connect Your Phone to Your Scooter
 
-This guide shows you how to pair S1 Scope with your scooter.
+This guide shows you how to pair S1Scope Mobile with your scooter.
 
 ## Before You Start
 
-- The scooter telemetry service is running on the head unit.
+- S1Scope Node is running on the head unit.
 - Your phone and the scooter are on the same Wi-Fi network, or your phone is
   connected to the scooter hotspot.
 - You can see the scooter head unit screen. It shows a 6-digit pairing code,
@@ -12,9 +12,9 @@ This guide shows you how to pair S1 Scope with your scooter.
 
 ## Step-by-Step Instructions
 
-### 1. Open S1 Scope
+### 1. Open S1Scope Mobile
 
-Open **S1 Scope** and stay on the setup screen. Scooter search only runs
+Open **S1Scope Mobile** and stay on the setup screen. Scooter search only runs
 while this screen is open.
 
 > 📷 **Screenshot to capture:** the setup screen with **Nearby scooters**
@@ -57,7 +57,7 @@ while it stays open.
 **Problem**: No scooter appears under Nearby scooters
 
 - Make sure your phone is on the same Wi-Fi network as the scooter.
-- Make sure the scooter service is running.
+- Make sure S1Scope Node is running.
 - Stay on the setup screen — searching pauses when you leave it. Re-open
   the screen to search again.
 - Use **Advanced: manual entry** with the host and port from the head unit.
@@ -82,7 +82,7 @@ while it stays open.
 
 ## Related Guides
 
-- [Getting Started with S1 Scope](../getting-started)
+- [Getting Started with S1Scope Mobile](../getting-started)
 - [How to Use Remote Sync](enable-relay-sync)
 - [How to View Your Ride History](view-ride-history)
 - [Frequently Asked Questions](../faq)

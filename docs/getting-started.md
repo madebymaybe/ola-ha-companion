@@ -1,16 +1,16 @@
-# Getting Started with S1 Scope
+# Getting Started with S1Scope Mobile
 
-Welcome to S1 Scope! This guide connects your phone to your scooter. The
-phone steps take a few minutes once the scooter service is already running
-on your scooter.
+Welcome to S1Scope Mobile! This guide connects your phone to your scooter.
+The phone steps take a few minutes once S1Scope Node is already running on
+your scooter.
 
-S1 Scope shows scooter readings on your phone. Core telemetry is read-only.
-You do not need an Ola account — S1 Scope never uses one.
+S1Scope Mobile shows scooter readings on your phone. Core telemetry is
+read-only. You do not need an Ola account — S1Scope never uses one.
 
 ## Before you start
 
-- The scooter telemetry service is running on your scooter's head unit.
-- S1 Scope is installed on your Android phone. See
+- S1Scope Node is running on your scooter's head unit.
+- S1Scope Mobile is installed on your Android phone. See
   [Download — choose your device](index#download--choose-your-device)
   and install only the phone app on your phone.
 - Your phone is nearby, and you can see the scooter head unit screen.
@@ -21,9 +21,9 @@ You do not need an Ola account — S1 Scope never uses one.
 2. Connect to the same Wi-Fi network as the scooter head unit.
    - Or connect to the scooter hotspot, if you use one.
 
-## Step 2: Open S1 Scope and find your scooter
+## Step 2: Open S1Scope Mobile and find your scooter
 
-1. Open **S1 Scope**.
+1. Open **S1Scope Mobile**.
 2. In **Nearby scooters**, tap your scooter.
    - If only one scooter is found, it is selected for you.
    - You can also tap **Scan pairing QR** and scan the QR code on the head
@@ -37,7 +37,7 @@ You do not need an Ola account — S1 Scope never uses one.
 ## Step 3: Pair with the 6-digit code
 
 1. Look at the scooter head unit. It shows a 6-digit pairing code.
-2. Enter the code in S1 Scope.
+2. Enter the code in S1Scope Mobile.
 3. Tap **Pair & connect**.
 
 A pairing code works only once. After pairing, the app saves the API key on
@@ -70,7 +70,7 @@ while this screen stays open, and rides also appear in your ride history.
 ## Need Help?
 
 - 📚 [Frequently Asked Questions](faq)
-- 🏠 [Home Assistant setup](https://github.com/madebymaybe/ola-ha)
+- 🏠 [S1Scope for Home Assistant setup](https://github.com/madebymaybe/ola-ha)
 
 There is no support email or chat for this project. Ask the person who
-installed S1 Scope for you, or check the guides above.
+installed S1Scope for you, or check the guides above.
