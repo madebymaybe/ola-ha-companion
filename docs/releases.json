@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "mobile": {
-    "version_code": 5,
-    "version_name": "0.1.4",
-    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.4/s1scope-mobile-0.1.4-phone.apk",
-    "sha256": "02c14c71d7c50591327544336370273881e22452e07f1a0253c87ce65d787999",
-    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.1.4",
-    "notes": "Adds phone-side install/update of S1Scope Node on the scooter over ADB, including fresh-scooter ADB setup that preserves existing authorized keys."
+    "version_code": 6,
+    "version_name": "0.1.5",
+    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.5/s1scope-mobile-0.1.5-phone.apk",
+    "sha256": "779715bd1701a4cd79f10267da252ec267b0533ac9f55dd8afadd19db450405b",
+    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.1.5",
+    "notes": "Throttles the silent startup update check to about every 3 days; manual checks in Settings always run. Includes phone-side S1Scope Node install/update over ADB."
   },
   "node": {
     "version_code": 10,

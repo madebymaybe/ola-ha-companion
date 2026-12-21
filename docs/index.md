@@ -29,7 +29,7 @@ There are two different apps. Install each one only on its own device.
 
 | Your device | Get this | Do not install it on |
 | --- | --- | --- |
-| Android phone | **S1Scope Mobile** — [download beta APK](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.3/s1scope-mobile-0.1.3-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
+| Android phone | **S1Scope Mobile** — [download beta APK v0.1.5](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.5/s1scope-mobile-0.1.5-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
 | Scooter head unit | **S1Scope Node** — [download beta APK](https://github.com/madebymaybe/s1scope-node/releases/download/v0.3.8/s1scope-node-0.3.8-scooter.apk) ([all releases](https://github.com/madebymaybe/s1scope-node/releases)) (package `com.olaha.telemetry`) | Your phone |
 
 The S1Scope Mobile beta is available now for Android 10 or newer. If you had
@@ -40,8 +40,9 @@ directly. Use the S1Scope Node download only for the head unit; do not sideload 
 your phone. Earlier release-signed Node v0.3.7 installs can update directly;
 debug-signed Node installs need one uninstall/reinstall.
 
-S1Scope Mobile checks for newer releases at launch and under
-**Settings → App updates**; see the
+S1Scope Mobile checks for newer releases automatically about every 3 days
+and on demand under **Settings → App updates** (at the bottom of the
+setup/Settings screen); see the
 [FAQ](faq#how-do-i-update-s1scope-mobile) for how updates are installed.
 
 ## How it connects — at home, away, or both

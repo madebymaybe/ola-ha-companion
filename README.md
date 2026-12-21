@@ -59,12 +59,13 @@ See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
 ## Downloads
 
 - **Android phone:** S1Scope Mobile —
-  [download beta APK v0.1.3](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.3/s1scope-mobile-0.1.3-phone.apk)
+  [download beta APK v0.1.5](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.5/s1scope-mobile-0.1.5-phone.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases))
-  (package `com.s1scope.mobile`; Android 10 or newer). Release-signed v0.1.1
-  and v0.1.2 installs can update directly; earlier debug-signed installs must
+  (package `com.s1scope.mobile`; Android 10 or newer). Release-signed
+  installs can update directly; earlier debug-signed installs must
   be uninstalled once before installing this release-signed APK. The app checks
-  `docs/releases.json` at launch and under **Settings → App updates**.
+  `docs/releases.json` automatically about every 3 days and on demand under
+  **Settings → App updates** (bottom of the setup/Settings screen).
 - **Scooter head unit:** S1Scope Node —
   [download beta APK v0.3.8](https://github.com/madebymaybe/s1scope-node/releases/download/v0.3.8/s1scope-node-0.3.8-scooter.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-node/releases))

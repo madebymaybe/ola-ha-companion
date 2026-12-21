@@ -65,9 +65,12 @@ whether to keep or delete its history.
 
 ### How do I update S1Scope Mobile?
 
-S1Scope Mobile checks the [release manifest](releases.json) at launch and
-shows an **Update available** dialog when a newer version exists. You can also
-open **Settings → App updates → Check for updates** at any time. Updates are
+S1Scope Mobile checks the [release manifest](releases.json) automatically
+about every 3 days (not on every launch, to avoid hammering the manifest
+host) and shows an **Update available** dialog when a newer version exists.
+You can also open **Settings → App updates → Check for updates** — at the
+bottom of the setup/Settings screen — at any time; a manual check always runs
+immediately. Updates are
 never installed silently: tap **Open download**, open the downloaded APK, and
 confirm the Android install prompt. Back up your ride history first if you
 want an extra copy. Android may ask you to allow installing unknown apps for
