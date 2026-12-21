@@ -9,11 +9,33 @@ read-only. You do not need an Ola account — S1Scope never uses one.
 
 ## Before you start
 
-- S1Scope Node is running on your scooter's head unit.
+- S1Scope Node is running on your scooter's head unit. If it is not installed
+  yet, install it from this phone first — see Step 0 below.
 - S1Scope Mobile is installed on your Android phone. See
   [Download — choose your device](index#download--choose-your-device)
   and install only the phone app on your phone.
 - Your phone is nearby, and you can see the scooter head unit screen.
+
+## Step 0: (Only if needed) Install S1Scope Node from this phone
+
+If the scooter's head unit does not show an S1Scope Node pairing code yet,
+Node is not installed. You can install it from S1Scope Mobile — no computer
+needed:
+
+1. Put the scooter **parked**, and your phone on the same Wi-Fi as the scooter.
+2. Open **S1Scope Mobile**. At the top of the setup screen is the
+   **S1Scope Node on this scooter** card.
+3. Check the scooter address, then tap **Install S1Scope Node**. The app
+   downloads Node, checks its checksum and signing key, authorizes this phone
+   for ADB access on the scooter if needed (keeping any keys already
+   authorized, including OpenDash Companion's), installs Node, starts it, and
+   leaves the scooter's home screen as it was. This restarts the dash screen
+   briefly.
+4. If automatic setup is not supported on your scooter, the card shows this
+   phone's ADB key to authorize from a computer instead; a computer can also
+   install Node directly — see the [FAQ](faq#how-do-i-install-or-update-s1scope-node-on-the-scooter).
+
+Then continue with Step 1 below and pair with the code Node shows on the dash.
 
 ## Step 1: Join the same network
 

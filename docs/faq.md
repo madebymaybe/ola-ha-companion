@@ -71,7 +71,41 @@ open **Settings → App updates → Check for updates** at any time. Updates are
 never installed silently: tap **Open download**, open the downloaded APK, and
 confirm the Android install prompt. Back up your ride history first if you
 want an extra copy. Android may ask you to allow installing unknown apps for
-your browser or file manager.
+your browser or file manager. To update **S1Scope Node** on the scooter, see
+[above](faq#how-do-i-install-or-update-s1scope-node-on-the-scooter) — it can
+be updated from this phone.
+
+### How do I install or update S1Scope Node on the scooter?
+
+From S1Scope Mobile, with the phone on the same Wi-Fi as the scooter and the
+scooter parked: on the setup screen (Connect your scooter / Settings), open
+the **S1Scope Node on this scooter** card, check the scooter address with
+**Check scooter**, and tap **Install S1Scope Node** (or **Update** when a
+newer release exists). The app downloads Node from the
+[release manifest](releases.json), verifies its SHA-256 checksum and the
+S1Scope Node release signing key, installs it over ADB (port 5555), starts
+it in the background, and leaves the scooter's home screen as it was.
+
+On a fresh scooter, adbd may not trust this phone yet. **Set up scooter
+access** authorizes this phone's ADB key through the scooter's diagnostics
+service, preserving every key already authorized — including OpenDash
+Companion's and your computer's. If your scooter build does not support
+automatic setup, the card shows this phone's ADB key to authorize from a
+computer instead; you can also install Node from a computer directly with
+`adb install` (key injection and install steps are in the
+[S1Scope Node notes](https://github.com/madebymaybe/s1scope-node)).
+
+Notes:
+
+- If the scooter has a Node build signed with a different (e.g. debug) key,
+  the installer reports that you must uninstall Node on the scooter once
+  before installing the release build. Uninstalling removes Node's local
+  queue; rides already synced to your phone are unaffected.
+- ADB authorization on some builds does not survive a scooter reboot. If a
+  later install/update says this phone is not authorized, tap
+  **Set up scooter access** again.
+- Accessing the head unit over ADB is not offered by Ola and may affect
+  warranty. Use it only on your own scooter, parked.
 
 ### How often do readings update?
 

@@ -80,8 +80,13 @@ Home Assistant; use discovery plus the code.
    [`madebymaybe/ola-ha`](https://github.com/madebymaybe/ola-ha). It needs
    S1Scope Node running first, on the same network.
 3. **Nothing installed yet:** installing S1Scope Node on the head unit is
-   the prerequisite for both paths above. That step is advanced (sideloading
-   or building), so ask the person helping you to do it with the
+   the prerequisite for both paths above. The easiest way is from S1Scope
+   Mobile itself: on the setup screen, the **S1Scope Node on this scooter**
+   card installs or updates Node over the scooter's Wi-Fi — no computer
+   needed (the scooter must be parked, and on some builds automatic ADB
+   setup is not supported; see the
+   [FAQ](faq#how-do-i-install-or-update-s1scope-node-on-the-scooter)).
+   Installing from a computer also works — see the
    [S1Scope Node notes](https://github.com/madebymaybe/s1scope-node).
    A fresh install takes longer than the phone pairing steps below.
 
