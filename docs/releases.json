@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "mobile": {
-    "version_code": 6,
-    "version_name": "0.1.5",
-    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.5/s1scope-mobile-0.1.5-phone.apk",
-    "sha256": "779715bd1701a4cd79f10267da252ec267b0533ac9f55dd8afadd19db450405b",
-    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.1.5",
-    "notes": "Throttles the silent startup update check to about every 3 days; manual checks in Settings always run. Includes phone-side S1Scope Node install/update over ADB."
+    "version_code": 7,
+    "version_name": "0.2.0",
+    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.0/s1scope-mobile-0.2.0-phone.apk",
+    "sha256": "e54854bbb8b0afad5f6912f568d9c9ee48d02cd5b136293a889c6a18448b3d27",
+    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.2.0",
+    "notes": "Decrypts end-to-end encrypted sync batches and live frames (envelope v2), wraps the phone identity key with Android Keystore, and speeds up/retries BLE unlock."
   },
   "node": {
-    "version_code": 10,
-    "version_name": "0.3.8",
-    "apk_url": "https://github.com/madebymaybe/s1scope-node/releases/download/v0.3.8/s1scope-node-0.3.8-scooter.apk",
-    "sha256": "1cd23fd15ed01f544a65d1ecec30ce7694c231bbeef49acbc3934cc05004b9d2",
-    "release_url": "https://github.com/madebymaybe/s1scope-node/releases/tag/v0.3.8",
-    "notes": "S1Scope Node beta release with phone-driven provisioning and fresh-pairing fixes."
+    "version_code": 11,
+    "version_name": "0.4.0",
+    "apk_url": "https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.0/s1scope-node-0.4.0-scooter.apk",
+    "sha256": "46a33a7d28f9a9ea58656ad1ede00acc1872c1b5e9802e17e4ba957b9db71c11",
+    "release_url": "https://github.com/madebymaybe/s1scope-node/releases/tag/v0.4.0",
+    "notes": "Encrypts sync batches and live frames end-to-end once the phone advertises envelope v2; balanced BLE advertising and dwell timing logs."
   }
 }

@@ -1,10 +1,41 @@
 # Security contract (v1 proposal)
 
 This document records the approved design direction and fixes the pairing-token
-entropy and transcript-encoding ambiguities identified during review. It is a
-protocol specification, not a claim that pairing, encryption, or sync is
-implemented. Do not ship production crypto until an independent review and the
-cross-platform test vectors below pass.
+entropy and transcript-encoding ambiguities identified during review.
+
+## Implementation status
+
+Implemented and covered by cross-implementation vectors
+(`s1scope-protocol/tools/generate_sync_vectors.py`, Python hashlib + PyNaCl):
+
+- **Batch envelope** (`BatchEnvelope.kt`, envelope version `2`): every queued
+  batch is encrypted by the scooter for the paired phone and authenticated
+  with the outer `EncryptedBatch` routing metadata as AAD. The relay stores
+  and forwards only opaque bytes. The node switches to v2 only after the phone
+  advertises `envelope_v2` in companion provisioning; an older phone keeps
+  receiving the plaintext development envelope until it updates.
+- **Live telemetry envelope** (`LiveTelemetryEnvelope.kt`, payload version
+  `2`): ephemeral live frames are encrypted under a static-static X25519 key
+  with a fresh random nonce per frame.
+- **Phone identity key at rest**: wrapped by an Android Keystore AES-256-GCM
+  key (legacy plain-hex storage migrates on first read).
+
+Implemented but not yet wired end-to-end:
+
+- The QR **local pairing handshake** exists as protocol code (`Pairing.kt`)
+  with vectors, but the phone app does not yet run it. Today the phone learns
+  and pins the scooter's X25519 identity public key from the companion
+  provisioning response over the LAN API (authenticated by the API key, which
+  travels over plain HTTP on a trusted network). A QR pairing handshake should
+  replace this for first-time identity pinning.
+
+Not implemented yet:
+
+- End-to-end **acknowledgement authenticator** and verified deletion (phones
+  currently send unauthenticated acks; the node retains them as advisory).
+- Encrypted **history backup** exports.
+- An independent security review of the implementation. The conformance
+  vectors below pass, but treat the encryption as beta until reviewed.
 
 ## Primitive suite and encoding
 
@@ -145,10 +176,45 @@ retries. Relay deduplication key is `(scooter_id, phone_id, batch_id)` so the
 same batch ID on different phones cannot collide; phone record deduplication
 key is `(scooter_id, sequence)`.
 
+Implementation encoding for `envelope_version = 2` (fixed in
+`BatchEnvelope.kt` and the fixture generator):
+
+- `EncryptedBatch.ciphertext = B_e(32) || nonce(12) || ciphertext+tag`. The
+  plaintext is the existing framed record container (`DevEnvelope` encoding,
+  despite the historical name).
+- AAD fields (`OLATLV1`, tag: field): 1 label `ola-batch-v1`, 2
+  `envelope_version` (u32), 3 `scooter_id`, 4 `phone_id`, 5 `batch_id`, 6
+  `first_sequence` (u64), 7 `last_sequence` (u64), 8 `kind` (u32,
+  `BatchKind` number), 9 `B_e`, 10 `nonce`.
+- Key transcript: 1 label `ola-batch-key-v1`, 2 `dh_s`, 3 `aad`.
+
 The static-static DH component means later compromise of both relevant identity
 private keys can expose recorded batches. Ephemeral DH protects against
 compromise of just one identity key. A prekey/ratchet design may be considered
 later, but is out of initial scope.
+
+## Live telemetry envelope
+
+Ephemeral live frames (`LiveTelemetryFrame`, CONTRACT_SPEC §3.6) are display
+hints only and are never stored or acknowledged. When the phone advertises
+`envelope_v2` and the frame is addressed to one phone, `payload_version = 2`
+identifies:
+
+```text
+dh_s  = X25519(scooter_ik_priv, phone_ik_pub) = X25519(phone_ik_priv, scooter_ik_pub)
+k_live = BLAKE2b-256(key=dh_s,
+                     message=OLATLV1("ola-live-telemetry-key-v1", scooter_id, phone_id))
+aad   = OLATLV1("ola-live-telemetry-v1", payload_version, scooter_id, phone_id,
+                sent_at_unix_ms, latest_sequence, nonce)
+payload = nonce(12) || ChaCha20-Poly1305(k_live, nonce, json, aad)
+```
+
+Field tags: 1 label, then AAD tags 2–7 = `payload_version` (u32), `scooter_id`,
+`phone_id`, `sent_at_unix_ms` (u64), `latest_sequence` (u64), `nonce`; key
+transcript tags 2–3 = `scooter_id`, `phone_id`. A broadcast frame (empty
+`phone_id`) has no single recipient and stays plaintext `payload_version = 1`.
+The phone accepts both v1 and v2 during the transition; once the node sends
+v2 it never falls back for a v2-capable phone.
 
 ## Queue acknowledgement and data gaps
 

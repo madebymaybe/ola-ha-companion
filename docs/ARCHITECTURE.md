@@ -52,11 +52,12 @@ uses the local network; it must not expose the local API to the internet.
 
 The selected cryptographic direction is libsodium with X25519 key agreement
 and ChaCha20-Poly1305 authenticated encryption, using library APIs rather than
-custom primitives. The detailed protocol proposal is recorded in
-[`SECURITY_CONTRACT.md`](SECURITY_CONTRACT); it must receive independent
-review and pass cross-platform test vectors before production encryption code
-is enabled. Phone private keys should be protected by Android Keystore. The
-relay must not be able to decrypt telemetry.
+custom primitives. The detailed protocol is recorded in
+[`SECURITY_CONTRACT.md`](SECURITY_CONTRACT). The batch envelope and live
+telemetry envelope are implemented and pass cross-implementation vectors; an
+independent security review is still outstanding. The phone identity private
+key is protected by Android Keystore (AES-256-GCM wrapping key). The relay
+must not be able to decrypt telemetry.
 
 History backups are user-managed encrypted exports, separate from device
 identity keys. A replacement phone creates fresh keys, is paired again at the

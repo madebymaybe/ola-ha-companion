@@ -29,15 +29,15 @@ There are two different apps. Install each one only on its own device.
 
 | Your device | Get this | Do not install it on |
 | --- | --- | --- |
-| Android phone | **S1Scope Mobile** — [download beta APK v0.1.5](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.5/s1scope-mobile-0.1.5-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
-| Scooter head unit | **S1Scope Node** — [download beta APK](https://github.com/madebymaybe/s1scope-node/releases/download/v0.3.8/s1scope-node-0.3.8-scooter.apk) ([all releases](https://github.com/madebymaybe/s1scope-node/releases)) (package `com.olaha.telemetry`) | Your phone |
+| Android phone | **S1Scope Mobile** — [download beta APK v0.2.0](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.0/s1scope-mobile-0.2.0-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
+| Scooter head unit | **S1Scope Node** — [download beta APK v0.4.0](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.0/s1scope-node-0.4.0-scooter.apk) ([all releases](https://github.com/madebymaybe/s1scope-node/releases)) (package `com.olaha.telemetry`) | Your phone |
 
 The S1Scope Mobile beta is available now for Android 10 or newer. If you had
 an earlier debug build installed, back up your ride history in the app and
 uninstall it once before installing this release-signed APK — the two builds
-use different signing keys. Release-signed v0.1.1 and v0.1.2 installs can update
+use different signing keys. Release-signed v0.1.1 and later installs can update
 directly. Use the S1Scope Node download only for the head unit; do not sideload it on
-your phone. Earlier release-signed Node v0.3.7 installs can update directly;
+your phone. Release-signed Node v0.3.7/v0.3.8 installs can update directly;
 debug-signed Node installs need one uninstall/reinstall.
 
 S1Scope Mobile checks for newer releases automatically about every 3 days
@@ -104,9 +104,15 @@ Once your phone is connected, try the
 - At home, your phone connects directly on your own Wi-Fi. Use it only on
   a network you trust — this connection is not encrypted like a bank
   website. Never expose the scooter port (`8765`) to the internet.
-- The developer relay uses TLS and authenticated device streams, but
-  payload-level end-to-end encryption is not implemented yet. We do not
-  call it end-to-end private.
+- The developer relay uses TLS and authenticated device streams. With
+  current releases (S1Scope Mobile 0.2.0+ and S1Scope Node 0.4.0+), queued
+  telemetry batches and addressed live-status frames are end-to-end encrypted
+  between your scooter and phone, so the relay stores and forwards ciphertext
+  only. Older app/node combinations still fall back to plaintext while
+  upgrading. The relay operator can still see connection times, addresses and
+  traffic volume; end-to-end acknowledgements, verified deletion and a QR
+  pairing handshake are not implemented yet. We do not call the whole system
+  end-to-end private.
 - Ride history lives on your phone (with backup options in the app), not
   in an Ola account — there is no Ola account involved at any point.
 

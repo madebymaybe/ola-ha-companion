@@ -41,12 +41,16 @@ and prefers the relay over the local scooter connection. Tap
 
 ![Connection settings screen showing the Developer relay card, relay host and sync status](../images/connection-settings.png)
 
-Good to know, in the app's own words: the relay uses TLS and authenticated
-device streams, but payload-level end-to-end encryption is not implemented
-yet. The relay is run by the developer — not by Ola — and a relay operator
-can see connection times, addresses, and how much data passes through. If
-that is not acceptable, use home-Wi-Fi-only mode (Path B off) or your own
-relay.
+Good to know: the relay uses TLS and authenticated device streams, and with
+current releases (S1Scope Mobile 0.2.0+ and S1Scope Node 0.4.0+) queued
+telemetry batches and addressed live-status frames are end-to-end encrypted
+between your scooter and phone, so the relay stores and forwards ciphertext
+only. Older app/node combinations still fall back to plaintext while
+upgrading. End-to-end acknowledgements and verified deletion are not
+implemented yet. The relay is run by the developer — not by Ola — and a relay
+operator can still see connection times, addresses, and how much data passes
+through. If that is not acceptable, use home-Wi-Fi-only mode (Path B off) or
+your own relay.
 
 ### To turn the developer's relay off
 

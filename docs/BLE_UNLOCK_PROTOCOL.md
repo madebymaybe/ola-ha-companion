@@ -42,7 +42,7 @@ Fixed random v4 UUIDs (constants in `BleUnlockController`):
 | Command characteristic | `472f5a69-392c-4d54-a56d-8780a8093d33` |
 | Status characteristic | `67a1c98f-bedd-40c8-b2ee-b9b0785b3573` |
 | Client Characteristic Configuration (CCCD, standard) | `00002902-0000-1000-8000-00805f9b34fb` |
-| Proximity service (phone advertises this UUID) | `f168e84f-e3ad-430e-ad43-825296b11362` |
+| Proximity service (phone advertises this UUID) | `0000fea1-0000-1000-8000-00805f9b34fb` (16-bit `0xFEA1`, fits legacy advertising) |
 
 ## GATT characteristics
 
@@ -192,6 +192,18 @@ restarts, so a settings restart cannot bypass a lockout.
 The actuator is invoked **only** when authentication succeeded and the gate
 allowed the request.
 
+## Phone-side connection-unlock client
+
+The S1Scope Mobile client (`BleUnlockClient`) runs scan → connect →
+discover → MTU → challenge/proof/command → status as one attempt and
+retries transport failures (scan miss, connect/discover timeout, dropped
+link, MTU/write trouble) up to **3 attempts** with a short backoff. Later
+attempts scan unfiltered and match the GATT service UUID manually, and a
+timed-out MTU request is issued once more before continuing. Scooter-side
+rejections (auth failure, interlock deny, rate limit, malformed,
+failed/unconfirmed actuation) are final and never retried so a rejected
+proof cannot feed the lockout.
+
 ## Security notes
 
 - **Secret provisioning/rotation.** The 32-byte secret is generated in
@@ -240,14 +252,19 @@ allowed the request.
 - Capabilities are probed at start (adapter present/enabled, LE advertiser
   present, multiple advertisements, LE 2M / coded PHY / extended
   advertising) and surfaced in status.
-- Connection unlock: GATT server + `ADVERTISE_MODE_LOW_POWER` advertising
-  of the GATT service UUID (connectable, no timeout) — only when its toggle
-  and a secret are present. `onStartFailure` and `SecurityException`
-  (missing `BLUETOOTH_ADVERTISE`/`BLUETOOTH_CONNECT` on API 31+) are
-  captured into status.
-- Proximity: filtered low-power scan — only when its toggle and a secret
-  are present. `SecurityException` (missing `BLUETOOTH_SCAN`, or
-  `ACCESS_FINE_LOCATION` on API 29–30) is recorded, not fatal.
+- Connection unlock: GATT server + `ADVERTISE_MODE_BALANCED` (medium TX)
+  connectable advertising of the GATT service UUID (no timeout) — only when
+  its toggle and a secret are present. Balanced rather than low-power so a
+  phone discovers and connects promptly. `onStartFailure` and
+  `SecurityException` (missing `BLUETOOTH_ADVERTISE`/`BLUETOOTH_CONNECT` on
+  API 31+) are captured into status.
+- Proximity: filtered `SCAN_MODE_LOW_LATENCY` scan — only when its toggle
+  and a secret are present; the phone advertises at
+  `ADVERTISE_MODE_LOW_LATENCY` (~100 ms) so the 3-sample dwell completes in
+  about a second. The controller logs dwell duration and total acquisition
+  time for each proximity unlock. `SecurityException` (missing
+  `BLUETOOTH_SCAN`, or `ACCESS_FINE_LOCATION` on API 29–30) is recorded,
+  not fatal.
 - Callbacks never block binder threads: all processing is posted to a
   main-looper handler.
 - `start()`/`stop()`/`restart()` are idempotent; stop closes the GATT

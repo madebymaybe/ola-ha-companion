@@ -185,10 +185,15 @@ sync on**.
   connection is not encrypted like a bank website — and never expose the
   scooter port (`8765`) to the internet.
 - **Developer's relay:** readings pass through a server run by the
-  developer (not Ola) over TLS with authenticated device streams. A relay
-  operator can still see connection times, addresses, and traffic volume,
-  and payload-level end-to-end encryption is not implemented yet — so do
-  not treat it as end-to-end private.
+  developer (not Ola) over TLS with authenticated device streams. With
+  current releases (S1Scope Mobile 0.2.0+ and S1Scope Node 0.4.0+), queued
+  telemetry batches and addressed live-status frames are end-to-end encrypted
+  between your scooter and phone, so the relay stores and forwards ciphertext
+  only; older app/node combinations still fall back to plaintext while
+  upgrading. A relay operator can still see connection times, addresses and
+  traffic volume, and end-to-end acknowledgements, verified deletion and a QR
+  pairing handshake are not implemented yet — so do not treat the whole
+  system as end-to-end private.
 - **Your own relay:** the operator above is you.
 
 Your API key is stored on your phone. Keep your phone's lock screen on.

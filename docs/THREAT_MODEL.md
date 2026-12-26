@@ -82,6 +82,10 @@ Host (`95.135.166.158`, Ubuntu 24.04):
 Relay design:
 
 - Stores and forwards opaque ciphertext only; never parses payloads.
+- Queued batches are encrypted end-to-end by the scooter for the paired phone
+  (`BatchEnvelope` v2); live frames addressed to one phone are encrypted end
+  to end (`LiveTelemetryEnvelope` v2). A phone identity private key is wrapped
+  at rest by an Android Keystore AES-256-GCM key.
 - Per-scooter quota, global cap, TTL reaper, dedupe, exact-retry idempotency.
 - Max inbound message size is bounded by configuration.
 - No reflection service; no accounts; SQLite with `synchronous=FULL`.
@@ -101,15 +105,30 @@ Relay design:
    `85743642.xyz:443`, the relay is loopback-only and `50051` is closed.
 3. ~~No connection limits on the Netty server~~ — resolved: concurrent
    calls, idle/age caps and keepalive policy are configured.
-4. **Pairing/encryption are not fully implemented**; the phone currently
-   trusts the relay configuration it is given.
+4. **Encryption is implemented for payloads, but the upgrade is staged and
+   acks/pairing are incomplete**: queued batches use the v2 `BatchEnvelope`
+   and addressed live frames use the v2 `LiveTelemetryEnvelope` (X25519 +
+   ChaCha20-Poly1305, routing metadata bound as AAD) once the phone has
+   advertised `envelope_v2` during companion provisioning. Devices that have
+   not provisioned since updating (and older app builds) still exchange the
+   plaintext development envelope. The phone pins the scooter's identity
+   public key from the LAN provisioning response (API-key authenticated over
+   plain HTTP) rather than a QR pairing handshake. End-to-end ack
+   authentication and verified deletion are not implemented, so the node
+   retains relay-forwarded acks as advisory. Independent security review is
+   outstanding.
 5. No log aggregation or disk-space alerting on the VPS.
 
 ## Residual risks accepted for beta
 
 - The relay operator (the user) can see routing metadata and can drop or
   delay ciphertext; it cannot forge content within the end-to-end design.
-- A compromised VPS can withhold service; it must not yield plaintext.
+- A compromised VPS can withhold service; it must not yield plaintext once
+  both devices are on the v2 envelopes.
+- Static-static X25519 is part of both envelopes: compromise of both identity
+  private keys later can expose recorded batches, and encrypted live frames,
+  captured earlier. Ephemeral DH protects a batch against compromise of only
+  one identity key; live frames use only the static-static key.
 - Physical access to the scooter/phone defeats app-level protections.
 - A malicious tester with a paired phone is trusted for their own scooter
   traffic; revocation is a manual, scooter-authorized operation.

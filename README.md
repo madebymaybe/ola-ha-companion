@@ -59,7 +59,7 @@ See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
 ## Downloads
 
 - **Android phone:** S1Scope Mobile —
-  [download beta APK v0.1.5](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.1.5/s1scope-mobile-0.1.5-phone.apk)
+  [download beta APK v0.2.0](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.0/s1scope-mobile-0.2.0-phone.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases))
   (package `com.s1scope.mobile`; Android 10 or newer). Release-signed
   installs can update directly; earlier debug-signed installs must
@@ -67,11 +67,11 @@ See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
   `docs/releases.json` automatically about every 3 days and on demand under
   **Settings → App updates** (bottom of the setup/Settings screen).
 - **Scooter head unit:** S1Scope Node —
-  [download beta APK v0.3.8](https://github.com/madebymaybe/s1scope-node/releases/download/v0.3.8/s1scope-node-0.3.8-scooter.apk)
+  [download beta APK v0.4.0](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.0/s1scope-node-0.4.0-scooter.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-node/releases))
-  (package `com.olaha.telemetry`). Release-signed v0.3.7 installs can update
-  directly; debug-signed installs need one uninstall/reinstall. Install this
-  one only on the head unit, never on your phone.
+  (package `com.olaha.telemetry`). Release-signed v0.3.7/v0.3.8 installs can
+  update directly; debug-signed installs need one uninstall/reinstall. Install
+  this one only on the head unit, never on your phone.
 
 ## Project layout (this repo)
 
@@ -117,7 +117,10 @@ affiliated with, endorsed by, or supported by Ola Electric.
 - Store no user account or plaintext ride history on a hosted relay.
 
 These are design goals, not blanket guarantees. Current honest limits —
-trusted-network-only LAN connection, TLS/authenticated relay streams with
-payload-level end-to-end encryption not yet implemented — are stated on the
+trusted-network-only LAN connection; TLS/authenticated relay streams; queued
+batches and addressed live frames end-to-end encrypted between current Node
+and Mobile releases, with older app/node combinations falling back to
+plaintext while upgrading; end-to-end acks, verified deletion and a QR
+pairing handshake not yet implemented — are stated on the
 [project site](docs/index.md#honest-limits-before-you-start) and in the
 [FAQ](docs/faq.md#privacy-and-safety).
