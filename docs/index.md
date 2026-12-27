@@ -29,7 +29,7 @@ There are two different apps. Install each one only on its own device.
 
 | Your device | Get this | Do not install it on |
 | --- | --- | --- |
-| Android phone | **S1Scope Mobile** — [download beta APK v0.2.0](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.0/s1scope-mobile-0.2.0-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
+| Android phone | **S1Scope Mobile** — [download beta APK v0.2.1](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.1/s1scope-mobile-0.2.1-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
 | Scooter head unit | **S1Scope Node** — [download beta APK v0.4.0](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.0/s1scope-node-0.4.0-scooter.apk) ([all releases](https://github.com/madebymaybe/s1scope-node/releases)) (package `com.olaha.telemetry`) | Your phone |
 
 The S1Scope Mobile beta is available now for Android 10 or newer. If you had

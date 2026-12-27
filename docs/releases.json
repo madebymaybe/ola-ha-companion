@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "mobile": {
-    "version_code": 7,
-    "version_name": "0.2.0",
-    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.0/s1scope-mobile-0.2.0-phone.apk",
-    "sha256": "e54854bbb8b0afad5f6912f568d9c9ee48d02cd5b136293a889c6a18448b3d27",
-    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.2.0",
-    "notes": "Decrypts end-to-end encrypted sync batches and live frames (envelope v2), wraps the phone identity key with Android Keystore, and speeds up/retries BLE unlock."
+    "version_code": 8,
+    "version_name": "0.2.1",
+    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.1/s1scope-mobile-0.2.1-phone.apk",
+    "sha256": "908c120c867747b8f8dbcdcf59405333106641a1efd42183135ea7e7fb511cae",
+    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.2.1",
+    "notes": "Fixes the synced history detail view to load the most recent 100,000 records instead of the oldest, so a larger backlog no longer hides recent syncs. Includes end-to-end encrypted batch/live decoding, Keystore-wrapped phone identity, and faster/retrying BLE unlock."
   },
   "node": {
     "version_code": 11,
