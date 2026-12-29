@@ -9,11 +9,11 @@
     "notes": "Packages the Android native libraries needed to decrypt end-to-end encrypted sync data (JNA libjnidispatch.so + libsodium.so) and advertises envelope_v2_native. Includes last-known/last-synced home fallbacks."
   },
   "node": {
-    "version_code": 12,
-    "version_name": "0.4.1",
-    "apk_url": "https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.1/s1scope-node-0.4.1-scooter.apk",
-    "sha256": "c467854cc325bcd4994a44c73d8e27cd7a7bba0074a0b0c1f51d1de40961d7be",
-    "release_url": "https://github.com/madebymaybe/s1scope-node/releases/tag/v0.4.1",
-    "notes": "Fixes the v0.4.0 libsodium/JNA startup crash by packaging the Android native libraries; encrypts sync batches and live frames once the phone advertises envelope_v2_native (Mobile 0.2.3+)."
+    "version_code": 13,
+    "version_name": "0.4.2",
+    "apk_url": "https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.2/s1scope-node-0.4.2-scooter.apk",
+    "sha256": "5087aa6e1e682c8dfa3591e31cc767489b363dec2be72f39ce2f2b945c3708f7",
+    "release_url": "https://github.com/madebymaybe/s1scope-node/releases/tag/v0.4.2",
+    "notes": "Fixes the v0.4.0 libsodium/JNA startup crash by packaging the Android native libraries; encrypts sync batches and live frames only once a native-ready phone (Mobile 0.2.3+) provisions, ignoring any stale capability flag."
   }
 }

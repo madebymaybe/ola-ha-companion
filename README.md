@@ -67,7 +67,7 @@ See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
   `docs/releases.json` automatically about every 3 days and on demand under
   **Settings → App updates** (bottom of the setup/Settings screen).
 - **Scooter head unit:** S1Scope Node —
-  [download beta APK v0.4.1](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.1/s1scope-node-0.4.1-scooter.apk)
+  [download beta APK v0.4.2](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.2/s1scope-node-0.4.2-scooter.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-node/releases))
   (package `com.olaha.telemetry`). Release-signed v0.3.7/v0.3.8 installs can
   update directly; debug-signed installs need one uninstall/reinstall. Install

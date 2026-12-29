@@ -30,7 +30,7 @@ There are two different apps. Install each one only on its own device.
 | Your device | Get this | Do not install it on |
 | --- | --- | --- |
 | Android phone | **S1Scope Mobile** — [download beta APK v0.2.3](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.3/s1scope-mobile-0.2.3-phone.apk) ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases)) (package `com.s1scope.mobile`) | The scooter head unit |
-| Scooter head unit | **S1Scope Node** — [download beta APK v0.4.1](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.1/s1scope-node-0.4.1-scooter.apk) ([all releases](https://github.com/madebymaybe/s1scope-node/releases)) (package `com.olaha.telemetry`) | Your phone |
+| Scooter head unit | **S1Scope Node** — [download beta APK v0.4.2](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.2/s1scope-node-0.4.2-scooter.apk) ([all releases](https://github.com/madebymaybe/s1scope-node/releases)) (package `com.olaha.telemetry`) | Your phone |
 
 The S1Scope Mobile beta is available now for Android 10 or newer. If you had
 an earlier debug build installed, back up your ride history in the app and
@@ -105,7 +105,7 @@ Once your phone is connected, try the
   a network you trust — this connection is not encrypted like a bank
   website. Never expose the scooter port (`8765`) to the internet.
 - The developer relay uses TLS and authenticated device streams. With
-  current releases (S1Scope Mobile 0.2.3+ and S1Scope Node 0.4.1+), queued
+  current releases (S1Scope Mobile 0.2.3+ and S1Scope Node 0.4.2+), queued
   telemetry batches and addressed live-status frames are end-to-end encrypted
   between your scooter and phone, so the relay stores and forwards ciphertext
   only. Older app/node combinations still fall back to plaintext while
