@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "mobile": {
-    "version_code": 9,
-    "version_name": "0.2.2",
-    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.2/s1scope-mobile-0.2.2-phone.apk",
-    "sha256": "85df082ed3ca780f6e5aa8b698c31e0700352f92fc34f30fe164efb5625227f7",
-    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.2.2",
-    "notes": "Home screen shows persisted last-known values after a restart and a last-synced-record summary when the scooter is asleep or unreachable, instead of only the waiting card. Includes the newest-window history fix and end-to-end encrypted sync decoding."
+    "version_code": 10,
+    "version_name": "0.2.3",
+    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.3/s1scope-mobile-0.2.3-phone.apk",
+    "sha256": "b02594cdedb08689f72f8d711fcd2de2e1ef6288c872c607a893ce4ce33a3283",
+    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.2.3",
+    "notes": "Packages the Android native libraries needed to decrypt end-to-end encrypted sync data (JNA libjnidispatch.so + libsodium.so) and advertises envelope_v2_native. Includes last-known/last-synced home fallbacks."
   },
   "node": {
-    "version_code": 11,
-    "version_name": "0.4.0",
-    "apk_url": "https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.0/s1scope-node-0.4.0-scooter.apk",
-    "sha256": "46a33a7d28f9a9ea58656ad1ede00acc1872c1b5e9802e17e4ba957b9db71c11",
-    "release_url": "https://github.com/madebymaybe/s1scope-node/releases/tag/v0.4.0",
-    "notes": "Encrypts sync batches and live frames end-to-end once the phone advertises envelope v2; balanced BLE advertising and dwell timing logs."
+    "version_code": 12,
+    "version_name": "0.4.1",
+    "apk_url": "https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.1/s1scope-node-0.4.1-scooter.apk",
+    "sha256": "c467854cc325bcd4994a44c73d8e27cd7a7bba0074a0b0c1f51d1de40961d7be",
+    "release_url": "https://github.com/madebymaybe/s1scope-node/releases/tag/v0.4.1",
+    "notes": "Fixes the v0.4.0 libsodium/JNA startup crash by packaging the Android native libraries; encrypts sync batches and live frames once the phone advertises envelope_v2_native (Mobile 0.2.3+)."
   }
 }

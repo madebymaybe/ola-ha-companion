@@ -42,7 +42,7 @@ and prefers the relay over the local scooter connection. Tap
 ![Connection settings screen showing the Developer relay card, relay host and sync status](../images/connection-settings.png)
 
 Good to know: the relay uses TLS and authenticated device streams, and with
-current releases (S1Scope Mobile 0.2.0+ and S1Scope Node 0.4.0+) queued
+current releases (S1Scope Mobile 0.2.3+ and S1Scope Node 0.4.1+) queued
 telemetry batches and addressed live-status frames are end-to-end encrypted
 between your scooter and phone, so the relay stores and forwards ciphertext
 only. Older app/node combinations still fall back to plaintext while

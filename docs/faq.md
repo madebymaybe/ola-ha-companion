@@ -186,7 +186,7 @@ sync on**.
   scooter port (`8765`) to the internet.
 - **Developer's relay:** readings pass through a server run by the
   developer (not Ola) over TLS with authenticated device streams. With
-  current releases (S1Scope Mobile 0.2.0+ and S1Scope Node 0.4.0+), queued
+  current releases (S1Scope Mobile 0.2.3+ and S1Scope Node 0.4.1+), queued
   telemetry batches and addressed live-status frames are end-to-end encrypted
   between your scooter and phone, so the relay stores and forwards ciphertext
   only; older app/node combinations still fall back to plaintext while

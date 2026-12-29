@@ -59,7 +59,7 @@ See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
 ## Downloads
 
 - **Android phone:** S1Scope Mobile —
-  [download beta APK v0.2.2](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.2/s1scope-mobile-0.2.2-phone.apk)
+  [download beta APK v0.2.3](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.3/s1scope-mobile-0.2.3-phone.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases))
   (package `com.s1scope.mobile`; Android 10 or newer). Release-signed
   installs can update directly; earlier debug-signed installs must
@@ -67,7 +67,7 @@ See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
   `docs/releases.json` automatically about every 3 days and on demand under
   **Settings → App updates** (bottom of the setup/Settings screen).
 - **Scooter head unit:** S1Scope Node —
-  [download beta APK v0.4.0](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.0/s1scope-node-0.4.0-scooter.apk)
+  [download beta APK v0.4.1](https://github.com/madebymaybe/s1scope-node/releases/download/v0.4.1/s1scope-node-0.4.1-scooter.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-node/releases))
   (package `com.olaha.telemetry`). Release-signed v0.3.7/v0.3.8 installs can
   update directly; debug-signed installs need one uninstall/reinstall. Install
