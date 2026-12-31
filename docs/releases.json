@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "mobile": {
-    "version_code": 10,
-    "version_name": "0.2.3",
-    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.3/s1scope-mobile-0.2.3-phone.apk",
-    "sha256": "b02594cdedb08689f72f8d711fcd2de2e1ef6288c872c607a893ce4ce33a3283",
-    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.2.3",
-    "notes": "Packages the Android native libraries needed to decrypt end-to-end encrypted sync data (JNA libjnidispatch.so + libsodium.so) and advertises envelope_v2_native. Includes last-known/last-synced home fallbacks."
+    "version_code": 11,
+    "version_name": "0.2.4",
+    "apk_url": "https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.4/s1scope-mobile-0.2.4-phone.apk",
+    "sha256": "1d027efc7c31601dce15ea1a05a0d3b52f94175fcab98972fc56155713623473",
+    "release_url": "https://github.com/madebymaybe/s1scope-mobile/releases/tag/v0.2.4",
+    "notes": "Heals the sync watermark after a history restore so acknowledgements resume and the scooter/relay stop redelivering the entire stored backlog. Includes Android native crypto libs and home fallbacks."
   },
   "node": {
     "version_code": 13,

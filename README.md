@@ -59,7 +59,7 @@ See [`SECURITY.md`](SECURITY.md) for what not to paste publicly.
 ## Downloads
 
 - **Android phone:** S1Scope Mobile —
-  [download beta APK v0.2.3](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.3/s1scope-mobile-0.2.3-phone.apk)
+  [download beta APK v0.2.4](https://github.com/madebymaybe/s1scope-mobile/releases/download/v0.2.4/s1scope-mobile-0.2.4-phone.apk)
   ([all releases](https://github.com/madebymaybe/s1scope-mobile/releases))
   (package `com.s1scope.mobile`; Android 10 or newer). Release-signed
   installs can update directly; earlier debug-signed installs must
